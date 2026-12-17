@@ -44,7 +44,7 @@ for ln in LINES:
 CAPS = [{'start': c[0][1], 'end': c[-1][2], 'words': c} for c in CAPS]
 
 scene = open(f'scene_{name}.js').read()
-lib = open('lib.js').read()
+lib = open('lib.js').read() + '\n' + open('lib_b.js').read()
 html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Unbounded;src:url(/home/claude/fonts/Unbounded.ttf);font-weight:100 900}}
 @font-face{{font-family:Inter;src:url(/home/claude/fonts/Inter.ttf);font-weight:100 900}}
