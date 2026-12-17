@@ -1,0 +1,126 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Unbounded;src:url(/home/claude/fonts/Unbounded.ttf);font-weight:100 900}
+@font-face{font-family:Inter;src:url(/home/claude/fonts/Inter.ttf);font-weight:100 900}
+html,body{margin:0;background:#000}.u8{font-family:Unbounded;font-weight:800}.u6{font-family:Unbounded;font-weight:600}.in{font-family:Inter}
+</style></head><body><svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="lib.js"></script>
+<script>
+// seeded rng
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function tangle(cx, cy, r, n, cable, bulbCols, lit, strokeW = 6) {
+  seed = 11; let p = `M${cx} ${cy}`; const pts = [];
+  for (let i = 0; i < n; i++) { const a = rnd() * 6.283, rr = r * Math.sqrt(rnd()); const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr * .85; const a2 = rnd() * 6.283; p += ` Q${cx + Math.cos(a2) * r * 1.05} ${cy + Math.sin(a2) * r * .9} ${x} ${y}`; pts.push([x, y]); }
+  let s = `<path d="${p}" fill="none" stroke="${cable}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  pts.forEach(([x, y], i) => { if (i % 2) return; const c = bulbCols[i % bulbCols.length]; const on = lit === 'all' || (lit === 'one' && i === 8);
+    s += `${on ? `<circle cx="${x}" cy="${y}" r="34" fill="${c}" opacity=".45" filter="url(#glowS)"/>` : ''}<ellipse cx="${x}" cy="${y}" rx="10" ry="14" fill="${on ? c : c}" opacity="${on ? 1 : .55}" transform="rotate(${(i * 37) % 180} ${x} ${y})"/>`; });
+  return s;
+}
+// ================= STYLE A: our line style, upgraded =================
+function frameA1() {
+  return `<rect width="1080" height="1920" fill="url(#wallG)"/><rect width="1080" height="1920" fill="url(#damask)"/>
+  <rect y="1380" width="1080" height="540" fill="url(#floorG)"/><rect y="1380" width="1080" height="540" fill="url(#parquet)"/>
+  <g filter="url(#sh)" opacity=".9"><path d="M930 520l130 330h-260z" fill="#2F6B4A" stroke="#121212" stroke-width="5"/><path d="M930 700l160 380h-320z" fill="#2F6B4A" stroke="#121212" stroke-width="5"/><rect x="910" y="1080" width="40" height="80" fill="#7A4E31" stroke="#121212" stroke-width="5"/></g>
+  <g transform="translate(${140 - 80 * 2.2} ${760 - 46 * 2.2}) scale(2.2)" opacity=".95">${woman({ arms: 'up', dress: '#3E7D5A', apron: 'url(#dotsG)', hair: '#5A3A28', mouth: 'flat' })}</g>
+  <g transform="translate(${300 - 80 * 2.6} ${840 - 50 * 2.6}) scale(2.6)">${mascot({ arms: 'up', eyes: 'closed', mouth: 'flat', tilt: 10 })}</g>
+  <path d="M60 640q120 200 300 140t320 240" stroke="#1E5E3A" stroke-width="6" fill="none"/>
+  <!-- dad close, big -->
+  <g transform="translate(${640 - 80 * 5.2} ${760 - 46 * 5.2}) scale(5.2)">${dad({ arms: 'hold', eyes: 'shock', mouth: 'flat' })}</g>
+  <g transform="translate(0 0)">${tangle(560, 1260, 230, 46, '#1E5E3A', ['#FF5A4D', '#FFE14D', '#4DA8FF', '#7AB55C'], 'none', 9)}</g>
+  <path d="M845 600q-14 24 0 30q14-6 0-30z" fill="#7EC3F0" stroke="#121212" stroke-width="5"/><path d="M380 610q-12 20 0 26q12-6 0-26z" fill="#7EC3F0" stroke="#121212" stroke-width="5"/>
+  ${pill('HOUR 2', 860, 1000, 1, 6)}`;
+}
+function frameA2() {
+  return `<rect width="1080" height="1920" fill="#2B3250"/><rect width="1080" height="1920" fill="url(#damask)" opacity=".15"/>
+  <rect y="1380" width="1080" height="540" fill="#4A3B33"/>
+  <circle cx="560" cy="1150" r="300" fill="#FFE14D" opacity=".18" filter="url(#glow)"/>
+  <g transform="translate(${430 - 80 * 4.6} ${720 - 46 * 4.6}) scale(4.6)">${dad({ arms: 'up', eyes: 'sly', mouth: 'smile' })}</g>
+  <g transform="translate(${900 - 80 * 3} ${860 - 46 * 3}) scale(3)">${woman({ arms: 'rest', dress: '#3E7D5A', apron: 'url(#dotsG)', hair: '#5A3A28', mouth: 'flat' })}</g>
+  ${tangle(560, 1240, 240, 46, '#1E5E3A', ['#FF5A4D', '#FFE14D', '#4DA8FF', '#7AB55C'], 'one', 9)}
+  ${pill('1 / 80 BULBS', 560, 920, 1.1, -4, '#FF5A4D', '#fff')}`;
+}
+// ================= STYLE B: graphic cinematic (flat shapes, no outlines) =================
+const P = { night: '#14182E', night2: '#1D2342', moon: '#E9E3C9', floor: '#2A1F3A', floor2: '#3A2B4E', skin: '#E2A97E', skinS: '#B97A55', white: '#EDE6D6', whiteS: '#B9B2C4', hair: '#1A1420', red: '#D8432F', gold: '#F2B33D', green: '#2E6B4F', greenS: '#1F4A37' };
+function dadB(x, y, s, flip = 1) { // tall angular silhouette, no outlines; feet at (0,0)
+  return `<g transform="translate(${x} ${y}) scale(${s * flip} ${s})">
+   <path d="M-34 0l10-210h20l4 210z" fill="#6A5A82"/><path d="M8 0l6-210h22l10 210z" fill="#54476B"/><path d="M-50 0h40v-14h-40zM10 0h44v-14h-44z" fill="#0E0B14"/>
+   <path d="M-70 -200l20-200q50-30 100 0l20 200z" fill="${P.white}"/><path d="M10 -420q40 10 40 20l20 200h-60z" fill="${P.whiteS}"/>
+   <path d="M-60 -395l-70 150l40 10l56-120z" fill="${P.skin}"/><path d="M-130 -245l-60 30l10 20l70-30z" fill="${P.skin}"/>
+   <path d="M60 -395l40 170l-30 8l-36-150z" fill="${P.skinS}"/>
+   <path d="M-16 -420h32v-30h-32z" fill="${P.skinS}"/>
+   <path d="M-48 -450q-6-90 48-96q54 6 48 96q-20 30-48 30q-28 0-48-30z" fill="${P.skin}"/>
+   <path d="M0 -546q54 6 48 96q-20 30-48 30z" fill="${P.skinS}"/>
+   <path d="M-50 -500q-6-40 12-44l6 30zM50 -500q6-40-12-44l-6 30z" fill="${P.hair}"/>
+   <path d="M-34 -505l26 8v6l-28-6zM34 -505l-26 8v6l28-6z" fill="${P.hair}"/>
+   <path d="M-26 -488h14v5h-14zM12 -488h14v5h-14z" fill="${P.hair}"/>
+   <path d="M-40 -462q20-16 40-8q20-8 40 8q-6 18-40 8q-34 10-40-8z" fill="${P.hair}"/></g>`;
+}
+function frameB1() {
+  let s = `<rect width="1080" height="1920" fill="${P.night}"/>
+  <rect y="0" width="1080" height="1180" fill="${P.night2}"/>
+  <path d="M660 460h330v520h-330z" fill="#2B3566"/><circle cx="870" cy="600" r="70" fill="${P.moon}"/><path d="M825 460v520M660 720h330" stroke="${P.night2}" stroke-width="18"/>
+  <path d="M660 980l-520 940h1000l-150-940z" fill="#2B3566" opacity=".35"/>
+  <rect y="1180" width="1080" height="740" fill="${P.floor}"/>
+  <path d="M0 1180h1080v40h-1080z" fill="${P.floor2}"/>
+  <!-- tree silhouette -->
+  <path d="M150 600l110 260h-60l100 240h-300l100-240h-60z" fill="${P.greenS}"/><path d="M150 600l110 260h-60l100 240h-150z" fill="${P.green}"/>
+  <!-- long shadows -->
+  <path d="M300 1500l-300 160v40l330-170z" fill="#000" opacity=".35"/><path d="M800 1520l280 120v30l-300-130z" fill="#000" opacity=".35"/>
+  ${dadB(290, 1500, 1.55)}
+  <path d="M90 1120q-40 0 -60 30" stroke="${P.green}" stroke-width="10" fill="none"/>
+  ${tangle(800, 1330, 210, 50, P.green, [P.red, P.gold, '#4DA8FF', P.white], 'none', 10)}
+  <path d="M10 1130l60-40l40 10" stroke="${P.green}" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M0 1250q300-30 600 20" stroke="${P.gold}" stroke-width="3" opacity=".5" fill="none"/>
+  <path d="M0 1300q400-40 820 30" stroke="${P.gold}" stroke-width="2" opacity=".35" fill="none"/>`;
+  // drifting tinsel
+  seed = 3; for (let i = 0; i < 26; i++) { const x = rnd() * 1080, y = 900 + rnd() * 700; s += `<path d="M${x} ${y}l${18 + rnd() * 20} ${-4}" stroke="${P.gold}" stroke-width="4" opacity="${.3 + rnd() * .5}"/>`; }
+  // letterbox
+  s += `<rect width="1080" height="400" fill="#000"/><rect y="1690" width="1080" height="230" fill="#000"/>
+  <text x="540" y="232" text-anchor="middle" class="u8" font-size="50" fill="${P.white}" letter-spacing="2">EVERY DECEMBER,</text>
+  <text x="540" y="296" text-anchor="middle" class="u8" font-size="50" fill="${P.gold}" letter-spacing="2">BALKAN DAD</text>
+  <text x="540" y="360" text-anchor="middle" class="u8" font-size="50" fill="${P.white}" letter-spacing="2">FIGHTS THE SAME ENEMY.</text>`;
+  return s;
+}
+function frameB2() { // extreme close-up eyes standoff strip + bulb strip
+  let s = `<rect width="1080" height="1920" fill="#000"/>
+  <g><rect y="430" width="1080" height="470" fill="${P.skin}"/><path d="M540 430h540v470h-540z" fill="${P.skinS}"/>
+   <path d="M80 560l330 40v40l-330-20zM1000 560l-330 40v40l330-20z" fill="${P.hair}"/>
+   <path d="M140 690q120-46 260 0q-130 30-260 0z" fill="${P.white}"/><circle cx="300" cy="688" r="26" fill="${P.hair}"/>
+   <path d="M940 690q-120-46-260 0q130 30 260 0z" fill="${P.white}"/><circle cx="780" cy="688" r="26" fill="${P.hair}"/>
+   <path d="M120 660q140-70 300-10" stroke="${P.skinS}" stroke-width="14" fill="none"/><path d="M960 660q-140-70-300-10" stroke="#9A6646" stroke-width="14" fill="none"/>
+   <path d="M470 770q-30 60 0 70q30-10 0-70z" fill="#A9D8F5"/>
+   <path d="M240 900q300-110 600 0z" fill="${P.hair}"/></g>
+  <g><rect y="980" width="1080" height="470" fill="${P.night2}"/>
+   ${tangle(540, 1215, 330, 60, P.green, [P.red, P.gold, '#4DA8FF', P.white], 'none', 12)}</g>
+  <path d="M0 960h1080M0 1470h1080" stroke="${P.gold}" stroke-width="6"/>
+  <text x="540" y="300" text-anchor="middle" class="u8" font-size="44" fill="${P.gold}" letter-spacing="10">HOUR 2</text>`;
+  return s;
+}
+function captionB(txt, hi, y = 1580) {
+  return `<g transform="translate(540 ${y})"><text text-anchor="middle" class="u8" font-size="62" fill="${P.white}" stroke="#000" stroke-width="14" paint-order="stroke">${txt.replace(hi, `<tspan fill="${P.gold}">${hi}</tspan>`)}</text></g>`;
+}
+const FR = {
+  A1: [frameA1, 'Two hours.', 'hours.', 'TATO VS LIGHTS'],
+  A2: [frameA2, '“This is retro.”', 'retro.”', 'TATO VS LIGHTS'],
+  B1: [frameB1, '', '', ''],
+  B2: [frameB2, 'Two hours.', 'hours.', ''],
+};
+const key = location.hash.slice(1) || 'A1';
+const [fn, cap, hi] = FR[key];
+let body = fn();
+if (key[0] === 'A') {
+  document.getElementById('svg').innerHTML = `<defs>${DEFS}</defs>${body}${commonSVG()}`;
+  $('hTag').textContent = '“IT WORKED LAST YEAR”'; const w = 20 * 16 + 60; $('hTagBg').setAttribute('x', -w); $('hTagBg').setAttribute('width', w); $('hTag').setAttribute('x', -w / 2);
+  // hook band at top
+  const hook = `<g><rect x="60" y="250" width="960" height="150" rx="24" fill="#121212"/><text x="540" y="318" text-anchor="middle" class="u8" font-size="44" fill="#fff">EVERY DECEMBER, BALKAN DAD</text><text x="540" y="376" text-anchor="middle" class="u8" font-size="44" fill="#FFE14D">FIGHTS THE SAME ENEMY.</text></g>`;
+  if (key === 'A1') document.getElementById('svg').insertAdjacentHTML('beforeend', hook);
+  $('capTx').innerHTML = `<tspan fill="#fff">${cap.replace(hi, '')}</tspan><tspan fill="#FFE14D">${hi}</tspan>`;
+  const bb = $('capTx').getBBox(); $('capBg').setAttribute('x', -(bb.width + 76) / 2); $('capBg').setAttribute('width', bb.width + 76);
+  $('cap').setAttribute('transform', 'translate(540 1560)'); $('endCircle').setAttribute('r', 0);
+  if (key === 'A2') { $('hBrand').setAttribute('fill', '#F4EEE2'); $('hBrand2').setAttribute('fill', '#FFE14D'); }
+} else {
+  document.getElementById('svg').innerHTML = `<defs>${DEFS}</defs>${body}
+   <rect x="-40" y="-40" width="1160" height="2000" filter="url(#grain)" opacity=".16" style="mix-blend-mode:overlay"/>
+   <text x="70" y="150" class="u8" font-size="28" letter-spacing="4" fill="${P.white}" opacity=".85">THE BALKAN <tspan fill="${P.gold}">DICTIONARY</tspan></text>
+   ${cap ? captionB(cap, hi) : ''}`;
+}
+</script></body></html>

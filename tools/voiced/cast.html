@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Unbounded;src:url(/home/claude/fonts/Unbounded.ttf);font-weight:100 900}
+@font-face{font-family:Inter;src:url(/home/claude/fonts/Inter.ttf);font-weight:100 900}
+html,body{margin:0}.u8{font-family:Unbounded;font-weight:800}.in{font-family:Inter}</style></head><body>
+<svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="lib.js"></script><script src="lib_b.js"></script><script>
+const g=(x,y,s,inner)=>`<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+const lbl=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" class="u8" font-size="30" fill="${PB.gold}" letter-spacing="3">${t}</text>`;
+let s=`<defs>${DEFS}</defs><rect width="1080" height="1920" fill="${PB.night}"/>
+<rect y="0" width="1080" height="250" fill="#000"/>
+<text x="540" y="150" text-anchor="middle" class="u8" font-size="56" fill="${PB.white}" letter-spacing="3">THE BALKAN <tspan fill="${PB.gold}">FAMILY</tspan></text>
+<text x="540" y="205" text-anchor="middle" class="in" font-weight="600" font-size="28" fill="${PB.whiteS}">cast sheet · style B</text>
+<rect y="860" width="1080" height="40" fill="${PB.floor}"/><rect y="1720" width="1080" height="200" fill="${PB.floor}"/>`;
+s+=g(190,880,1.05,dadB2({eyes:'narrow'}))+g(540,880,1.05,momB({}))+g(880,880,1.05,auntB({}))+g(300,1720,1.05,grandmaB({}))+g(740,1720,1.25,kidB({}));
+s+=lbl(190,940,'DAD')+lbl(540,940,'MOM')+lbl(880,940,'AUNT')+lbl(300,1790,'GRANDMA')+lbl(740,1790,'THE KID');
+// expressions row for dad (heads only)
+document.getElementById('svg').innerHTML=s+`<rect x="-40" y="-40" width="1160" height="2000" filter="url(#grain)" opacity=".14" style="mix-blend-mode:overlay"/>`;
+</script></body></html>
