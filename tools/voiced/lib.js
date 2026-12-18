@@ -159,11 +159,11 @@ function commonSVG() {
   <g id="endCard"><clipPath id="endClip"><circle id="endCircle" cx="540" cy="900" r="0"/></clipPath>
    <g clip-path="url(#endClip)"><rect width="1080" height="1920" fill="#FFE14D"/>
     <g id="mEnd"></g>
-    <text x="540" y="1290" text-anchor="middle" class="u8" font-size="82" fill="#121212">…what can</text>
-    <text x="540" y="1390" text-anchor="middle" class="u8" font-size="82" fill="#121212">you do.</text>
-    <text x="540" y="1480" text-anchor="middle" class="in" font-weight="600" font-size="34" fill="#121212" opacity=".7">@thebalkandictionary</text></g></g>
-  <g id="header"><text id="hBrand" x="70" y="170" class="u8" font-size="30" letter-spacing="3" fill="#121212">THE BALKAN <tspan id="hBrand2" fill="#8B6A3A">DICTIONARY</tspan></text>
-   <g transform="translate(1010 158)"><rect id="hTagBg" x="-330" y="-30" width="330" height="56" rx="28" fill="#121212"/><text id="hTag" x="-165" y="9" text-anchor="middle" class="u8" font-size="21" letter-spacing="1.5" fill="#FFE14D"></text></g></g>
+    <text x="540" y="1120" text-anchor="middle" class="u8" font-size="82" fill="#121212">…what can</text>
+    <text x="540" y="1220" text-anchor="middle" class="u8" font-size="82" fill="#121212">you do.</text>
+    <text x="540" y="1300" text-anchor="middle" class="in" font-weight="600" font-size="34" fill="#121212" opacity=".7">@thebalkandictionary</text></g></g>
+  <g id="header"><text id="hBrand" x="70" y="268" class="u8" font-size="30" letter-spacing="3" fill="#121212">THE BALKAN <tspan id="hBrand2" fill="#8B6A3A">DICTIONARY</tspan></text>
+   <g transform="translate(1010 256)"><rect id="hTagBg" x="-330" y="-30" width="330" height="56" rx="28" fill="#121212"/><text id="hTag" x="-165" y="9" text-anchor="middle" class="u8" font-size="21" letter-spacing="1.5" fill="#FFE14D"></text></g></g>
   <rect id="grainR" x="-40" y="-40" width="1160" height="2000" filter="url(#grain)" opacity=".10" style="mix-blend-mode:overlay"/>
   <g id="cap" transform="translate(540 1440)"><rect id="capBg" x="-200" y="-58" width="400" height="104" rx="22" fill="#121212" fill-opacity=".92"/><text id="capTx" x="0" y="16" text-anchor="middle" class="in" font-weight="800" font-size="56"></text></g>`;
 }
@@ -205,7 +205,7 @@ function commonRender(t, opts = {}) {
   $('endCircle').setAttribute('r', ep * 1300);
   setHTML('mEnd', mascot({ arms: 'shrug' }));
   const es = spring(cl((t - tEnd - .15) / .5 * 1.2, 0, 1.2));
-  $('mEnd').setAttribute('transform', `translate(540 860) scale(${4.2 * es}) translate(-80 -80)`);
+  $('mEnd').setAttribute('transform', `translate(540 700) scale(${4.2 * es}) translate(-80 -80)`);
   // header colour on dark scenes
   const dark = (opts.darkHeader || DARK) && t < tEnd + .1;
   $('hBrand').setAttribute('fill', dark ? '#F4EEE2' : '#121212'); $('hBrand2').setAttribute('fill', dark ? '#FFE14D' : '#8B6A3A');
