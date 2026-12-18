@@ -66,13 +66,31 @@ def trombone(notes=(58, 57, 56, 55), dur=.3):
         s = sum(h * np.sin((j + 1) * ph) for j, h in enumerate([1, .7, .5, .35, .2, .1]))
         out.append(lp(s * np.minimum(1, t / .03) * np.minimum(1, (d - t) / .08), 1800))
     return np.concatenate(out)
-# ---- bed: low strings (Dm) + sparse taiko ----
-nb = int(END * SR); tb = np.arange(nb) / SR
-pad = sum(saw(nf(m), nb, d) for m in (38, 45, 50, 53) for d in (-.003, .003))
-pad = lp(pad, 700) * (.85 + .15 * np.sin(2 * np.pi * .2 * tb)) * np.minimum(1, tb / 1.2) / 10
-MUS[:nb, 0] += pad * .9; MUS[:nb, 1] += pad
-beat = 60 / EV.get('bpm', 84); x = 0.
-while x < END - .5: put(MUS, taiko(), x, .55, -.2); put(MUS, taiko(), x + beat * 2.5, .35, .2); x += 4 * beat
+# ---- bed: per-genre (EV['bed']: 'epic' default | 'play' pizzicato | 'tense' pulse | 'show' bright game-show) ----
+nb = int(END * SR); tb = np.arange(nb) / SR; BED = EV.get('bed', 'epic')
+def pluck(f, d=.35):
+    n = int(d * SR); t = np.arange(n) / SR; return sum(np.sin(2 * np.pi * f * k * t) / k ** 1.5 for k in (1, 2, 3, 4)) * np.exp(-t / .09) * np.minimum(1, t / .002)
+def kick(): n = int(.3 * SR); t = np.arange(n) / SR; return np.sin(2 * np.pi * np.cumsum(50 + 90 * np.exp(-t * 30)) / SR) * np.exp(-t / .12)
+def hat(): n = int(.06 * SR); return hp(rng.standard_normal(n), 7000) * env(n, .001, .015)
+if BED == 'epic':
+    pad = sum(saw(nf(m), nb, d) for m in (38, 45, 50, 53) for d in (-.003, .003))
+    pad = lp(pad, 700) * (.85 + .15 * np.sin(2 * np.pi * .2 * tb)) * np.minimum(1, tb / 1.2) / 10
+    MUS[:nb, 0] += pad * .9; MUS[:nb, 1] += pad
+    beat = 60 / EV.get('bpm', 84); x = 0.
+    while x < END - .5: put(MUS, taiko(), x, .55, -.2); put(MUS, taiko(), x + beat * 2.5, .35, .2); x += 4 * beat
+elif BED in ('play', 'show'):
+    beat = 60 / EV.get('bpm', 112); x = 0.; i = 0
+    prog = [(60, 64, 67), (57, 60, 64), (53, 57, 60), (55, 59, 62)] if BED == 'play' else [(62, 66, 69), (59, 62, 66), (55, 59, 62), (57, 61, 64)]
+    while x < END - .3:
+        ch = prog[(i // 8) % 4]; put(MUS, pluck(nf(ch[i % 3] + (12 if i % 4 == 3 else 0))), x, .35, (-.3, .3)[i % 2])
+        if i % 2 == 0: put(MUS, pluck(nf(ch[0] - 24), .5), x, .4)
+        if BED == 'show': put(MUS, hat(), x + beat / 2, .25, .3); (i % 4 == 0) and put(MUS, kick(), x, .5)
+        x += beat / 2; i += 1
+else:  # tense
+    beat = 60 / EV.get('bpm', 96); x = 0.
+    pad = lp(sum(saw(nf(m), nb, d) for m in (36, 43) for d in (-.004, .004)), 400) * np.minimum(1, tb / 1.5) / 8
+    MUS[:nb, 0] += pad; MUS[:nb, 1] += pad
+    while x < END - .3: put(MUS, kick(), x, .45); put(MUS, tick(), x + beat / 2, .3, .4); x += beat
 tt = np.arange(N) / SR; gate = np.clip((END + .2 - tt) / .4, 0, 1)
 for a, b in EV.get('mute', []): gate *= 1 - np.clip(np.minimum((tt - a) / .12, (b - tt) / .25), 0, 1)
 MUS *= gate[:, None]
