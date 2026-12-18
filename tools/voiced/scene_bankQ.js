@@ -1,3 +1,4 @@
+useDay(); PB.night2 = '#4FC1B8';
 const TAG = "THE BANK OF MOM";
 // 0 hook | 1 A new PlayStation | 2 Grandma twenty | 3 Uncle fifty | 4 Aunt one hundred | 5 Then Mom says | 6 (mom) Give it to me... | 7 That was 2009. It's still safe | 8 What can you do (loop)
 const END = LE(8) + .05;
@@ -17,7 +18,7 @@ function shotA(t) {
 const GIVERS = { 2: [grandmaB, 'GRANDMA', '20', 1], 3: [dadB2, 'UNCLE', '50', 2], 4: [auntB, 'AUNT', '100', 5] };
 function shotGive(t, k) {
   const [fn, nm, v, n] = GIVERS[k]; const big = k === 4 && t >= W(4, 1);
-  let s = roomB({ tree: true, wall: k === 3 ? '#2E2A48' : PB.night2 }) + garlandB(380, 40, true, 13);
+  let s = roomB({ tree: true, wall: k === 3 ? '#FF9F68' : PB.night2 }) + garlandB(380, 40, true, 13);
   s += shadowB(280) + `<g transform="translate(280 1545) scale(1.25)">${fn({ eyes: 'narrow', mouth: 'smile' })}</g>`;
   s += shadowB(800, 200) + `<g transform="translate(800 1545) scale(-1.45 1.45)">${kidB({ arms: big ? 'shrug' : 'down', eyes: t >= W(k, 1) ? 'shock' : 'tired' })}</g>`;
   for (let i = 0; i < n; i++) { const u = eio(cl((t - W(k, 1) - i * .08) / .45)); if (t < W(k, 1)) continue; s += billB(lerp(360, 770, u), lerp(1130, 1300, u) - 160 * Math.sin(Math.PI * u) - i * 14, 1, lerp(-20, 12 - i * 5, u), v); }
