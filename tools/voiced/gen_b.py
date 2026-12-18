@@ -10,7 +10,13 @@ PLAIN = {int(x) for x in os.environ.get('PLAIN', '').split(',') if x}
 m = ChatterboxTTS.from_pretrained(device="cpu"); wm = WhisperModel('base.en', device='cpu', compute_type='int8')
 S = json.load(open('scripts.json'))
 NUM = {'80': 'eighty', '2': 'two', '1': 'one'}
-def norm(s): return [NUM.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ")).split()]
+from num2words import num2words
+def _n(w):
+    m_ = re.fullmatch(r"(\d+)(st|nd|rd|th)?", w)
+    if not m_: return w
+    n = int(m_.group(1)); r = num2words(n, to='ordinal') if m_.group(2) else (num2words(n, to='year') if 1900 < n < 2100 else num2words(n))
+    return re.sub(r"[^a-z ]", " ", r.lower())
+def norm(s): return " ".join(_n(w) for w in re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ").replace("%", " percent")).split()).replace(" and ", " ").split()
 import difflib, hashlib
 os.makedirs('cache_b', exist_ok=True)
 def deep(w, sr):

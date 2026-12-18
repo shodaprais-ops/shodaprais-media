@@ -78,3 +78,51 @@ function kidB(o = {}) { // the mascot, flat version: round white head, shrug
    <path d="M-44 -270q44-20 88 0l10 150h-108z" fill="${PB.white}"/><path d="M0 -282q34 2 44 12l10 150h-54z" fill="${PB.whiteS}"/>${arms}
    <g transform="rotate(${o.tilt ?? -8} 0 -340)"><circle cx="0" cy="-340" r="62" fill="${PB.white}"/><path d="M0 -402a62 62 0 0 1 0 124z" fill="${PB.whiteS}"/>${eyes}<path d="M-14 -312q8-3 16 0t12 3v5q-6-3-12-3t-16 0z" fill="${PB.hair}"/></g>`;
 }
+
+// ===== Style-B scene helpers (pilot template, 18.12) =====
+function letterboxB() { $('cam').insertAdjacentHTML('afterend', `<rect width="1080" height="330" fill="#000"/><rect y="1600" width="1080" height="320" fill="#000"/><path d="M0 330h1080M0 1600h1080" stroke="${PB.gold}" stroke-width="3" opacity=".5"/><g id="ovl"></g>`); }
+// progress bar in the top letterbox: marks = [[time, label], ...], last label usually '?'
+function progB(t, marks, tEnd) {
+  const x0 = 70, x1 = 1010, X = v => x0 + (x1 - x0) * cl(v / tEnd);
+  let s = `<rect x="${x0}" y="306" width="${x1 - x0}" height="8" rx="4" fill="#3A3550"/><rect x="${x0}" y="306" width="${Math.max(0, X(t) - x0)}" height="8" rx="4" fill="${PB.gold}"/>`;
+  marks.forEach(([tt, lb]) => { const x = X(tt), done = t >= tt; s += `<circle cx="${x}" cy="310" r="15" fill="${done ? PB.gold : '#14182E'}" stroke="${PB.gold}" stroke-width="3"/><text x="${x}" y="${lb === '?' ? 317 : 315}" text-anchor="middle" class="u8" font-size="${lb === '?' ? 18 : 11}" fill="${done ? PB.hair : PB.gold}">${lb}</text>`; });
+  return s;
+}
+function bulbB(x, y, c, on, rot = 0, s = 1) {
+  return `${on ? `<circle cx="${x}" cy="${y}" r="${38 * s}" fill="${c}" opacity=".45" filter="url(#glowS)"/>` : ''}<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-7" y="-26" width="14" height="12" fill="#2A2A2A"/><path d="M0 -16q-13 0-13 16q0 14 13 22q13-8 13-22q0-16-13-16z" fill="${on ? c : mix(c, '#14182E', .62)}"/><path d="M0 -16q13 0 13 16q0 14-13 22z" fill="#000" opacity="${on ? .12 : .25}"/></g>`;
+}
+function garlandB(y0, sag, lit = true, n = 11) {
+  const C = [PB.red, PB.gold, '#4DA8FF', '#7AD08F']; let s = `<path d="M-40 ${y0}Q540 ${y0 + sag * 2} 1120 ${y0}" fill="none" stroke="${PB.greenS}" stroke-width="8"/>`;
+  for (let i = 1; i < n; i++) { const u = i / n, x = lerp(-40, 1120, u), y = (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * (y0 + sag * 2) + u * u * y0; s += bulbB(x, y + 22, C[i % 4], lit, i % 2 ? 8 : -8, 1.1); }
+  return s;
+}
+function roomB(o = {}) { // night living room, picture area 330..1600; o.wall, o.tree, o.win
+  const wall = o.wall || PB.night2;
+  return `<rect y="300" width="1080" height="1000" fill="${wall}"/>
+  ${o.win === false ? '' : `<path d="M700 470h290v470h-290z" fill="#2B3566"/><circle cx="880" cy="590" r="60" fill="${PB.moon}"/><path d="M845 470v470M700 700h290" stroke="${wall}" stroke-width="16"/><path d="M700 940l-420 680h860l-150-680z" fill="#2B3566" opacity=".3"/>`}
+  <rect y="1290" width="1080" height="340" fill="${o.floor || PB.floor}"/><path d="M0 1290h1080v34h-1080z" fill="${PB.floor2}"/>
+  ${o.tree ? `<path d="M130 640l110 250h-60l100 250h-300l100-250h-60z" fill="${PB.greenS}"/><path d="M130 640l110 250h-60l100 250h-150z" fill="${PB.green}"/><rect x="115" y="1140" width="30" height="60" fill="#3A2418"/>` : ''}`;
+}
+function shadowB(x, w = 260) { return `<path d="M${x} 1545l${-w} 90v30l${w + 30}-110z" fill="#000" opacity=".35"/>`; }
+function eyesB(y0, h, t, o = {}) { // extreme close-up eye strip (dad by default)
+  const sk = o.skin || PB.skin, skS = o.skinS || PB.skinS, ex = (o.look ?? 10 * Math.sin(t * 2.2)), cy = y0 + h * .5;
+  return `<rect y="${y0}" width="1080" height="${h}" fill="${sk}"/><rect x="540" y="${y0}" width="540" height="${h}" fill="${skS}"/>
+   <path d="M60 ${cy - 150}l350 60v44l-350-34zM1020 ${cy - 150}l-350 60v44l350-34z" fill="${PB.hair}"/>
+   <path d="M120 ${cy + 20}q130-56 280 0q-140 36-280 0z" fill="${PB.white}"/><circle cx="${290 + ex}" cy="${cy + 18}" r="28" fill="${PB.hair}"/>
+   <path d="M960 ${cy + 20}q-130-56-280 0q140 36 280 0z" fill="${PB.white}"/><circle cx="${790 + ex}" cy="${cy + 18}" r="28" fill="${PB.hair}"/>
+   ${o.stache === false ? '' : `<path d="M140 ${y0 + h - 70}q200-80 400-30q200-50 400 30q-40 70-400 40q-360 30-400-40z" fill="${PB.hair}"/>`}`;
+}
+function giftB(x, y, s = 1, open = 0, tag = '') { // bottom-centre at (x,y)
+  const lid = open * 120;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-100" y="-150" width="200" height="150" fill="${PB.gold}"/><rect y="-150" width="100" height="150" fill="${PB.mustardS}"/><rect x="-16" y="-150" width="32" height="150" fill="${PB.red}"/>
+   <g transform="translate(${open * 60} ${-lid}) rotate(${open * 25})"><rect x="-110" y="-186" width="220" height="40" fill="${PB.gold}"/><rect y="-186" width="110" height="40" fill="${PB.mustard}"/><rect x="-16" y="-186" width="32" height="40" fill="${PB.red}"/><path d="M0 -186l-60-40l-10 34zM0 -186l60-40l10 34z" fill="${PB.red}"/><path d="M0 -186l60-40l10 34z" fill="${PB.redS}"/></g>
+   ${tag ? `<g transform="translate(120 -60) rotate(8)"><path d="M-10 -40h130v80h-130l-24-40z" fill="${PB.white}"/><circle cx="-14" cy="0" r="6" fill="${PB.hair}"/><text x="56" y="10" text-anchor="middle" class="u8" font-size="22" fill="${PB.hair}">${tag}</text></g>` : ''}</g>`;
+}
+function neighborB(o = {}) { return dadB2(o).split(PB.white).join(PB.blue).split(PB.whiteS).join(PB.blueS); }
+function phoneB(x, y, s, screen, o = {}) { // centre (x,y), 360x720 body; screen = inner svg in 320x640 box at (-160,-320)
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${o.rot || 0})"><rect x="-190" y="-370" width="380" height="740" rx="48" fill="#1B1B22"/><rect x="0" y="-370" width="190" height="740" rx="0" fill="#000" opacity=".25"/>
+   <rect x="-166" y="-330" width="332" height="660" rx="20" fill="${o.bg || '#F4F1EA'}"/><g transform="translate(-160 -320)">${screen}</g>
+   ${o.crack ? `<path d="M-120 -300l60 90l-30 40l80 60l-20 70M-60 -210l-70 30" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>` : ''}<rect x="-40" y="-356" width="80" height="12" rx="6" fill="#000"/></g>`;
+}
+function billB(x, y, s = 1, rot = 0, v = '20') { return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-70" y="-36" width="140" height="72" rx="6" fill="#6FBF73"/><rect y="-36" width="70" height="72" fill="#4E9A55"/><circle r="22" fill="#A8E0A0"/><text y="10" text-anchor="middle" class="u8" font-size="26" fill="#1E4D24">€${v}</text></g>`; }
+function jarB(x, y, s = 1, glow = 0) { return `${glow ? `<circle cx="${x}" cy="${y - 80 * s}" r="${150 * s}" fill="${PB.gold}" opacity="${.35 * glow}" filter="url(#glow)"/>` : ''}<g transform="translate(${x} ${y}) scale(${s})"><rect x="-60" y="-150" width="120" height="150" rx="18" fill="#F6EFD2"/><rect y="-150" width="60" height="150" fill="#D9D0AE"/><rect x="-64" y="-186" width="128" height="40" rx="6" fill="${PB.blue}"/><rect y="-186" width="64" height="40" fill="${PB.blueS}"/><rect x="-52" y="-110" width="104" height="60" fill="${PB.red}"/><text y="-72" text-anchor="middle" class="u8" font-size="22" fill="${PB.white}">MAYO</text></g>`; }
