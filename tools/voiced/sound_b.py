@@ -99,12 +99,12 @@ VO = hp(VO, 70); VO /= np.abs(VO).max()
 # gentle compressor (thr -18 dB, 3:1) + makeup so the narrator sits forward
 ev = np.maximum(lp(np.abs(VO), 30, 1), 1e-6); thr = 10 ** (-18 / 20)
 VO *= np.where(ev > thr, (ev / thr) ** (1 / 3 - 1), 1.); VO /= np.abs(VO).max() / .9
-envv = lp(np.abs(VO), 8, 1); duck = 1 - .7 * np.clip(envv / (envv.max() * .25), 0, 1)
+envv = lp(np.abs(VO), 8, 1); duck = 1 - .75 * np.clip(envv / (envv.max() * .25), 0, 1)
 bus = verb(MUS * .5 + FX, .45)
-bus /= max(1e-9, np.abs(bus).max()) / .3  # music+FX peaks ~1/3 of the voice peak
+bus /= max(1e-9, np.abs(bus).max()) / .2  # music+FX peaks ~1/5 of the voice peak (rule: voice clearly on top)
 bus *= np.minimum(1, duck + .25)[:, None]
-mix = bus + DRY * .5 + VO[:, None]
+mix = bus + DRY * .4 + VO[:, None]
 sp = envv > envv.max() * .15; r = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
-print('voice vs music+fx during speech: %.1f dB' % (r(VO[sp]) - r((bus + DRY * .5)[sp].mean(1))))
+print('voice vs music+fx during speech: %.1f dB' % (r(VO[sp]) - r((bus + DRY * .4)[sp].mean(1))))
 mix /= max(1e-9, np.abs(mix).max()) / .95
 sf.write(f'{name}_audio.wav', mix.astype(np.float32), SR); print('audio ok', name, DUR)
