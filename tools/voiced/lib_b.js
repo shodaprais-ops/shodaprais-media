@@ -83,7 +83,7 @@ function kidB(o = {}) { // the mascot, flat version: round white head, shrug
 }
 
 // ===== Style-B scene helpers (pilot template, 18.12) =====
-function letterboxB() { $('cam').insertAdjacentHTML('afterend', `<rect width="1080" height="330" fill="#000"/><rect y="1600" width="1080" height="320" fill="#000"/><path d="M0 330h1080M0 1600h1080" stroke="${PB.gold}" stroke-width="3" opacity=".5"/><g id="ovl"></g>`); }
+function letterboxB() { $('cam').insertAdjacentHTML('afterend', `<defs><linearGradient id="topShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><rect width="1080" height="400" fill="url(#topShade)"/><g id="ovl"></g>`); } // full-bleed 9:16 (no black bars) since 18.12
 // progress bar in the top letterbox: marks = [[time, label], ...], last label usually '?'
 function progB(t, marks, tEnd) {
   const x0 = 70, x1 = 1010, X = v => x0 + (x1 - x0) * cl(v / tEnd);
@@ -101,9 +101,9 @@ function garlandB(y0, sag, lit = true, n = 11) {
 }
 function roomB(o = {}) { // night living room, picture area 330..1600; o.wall, o.tree, o.win
   const wall = o.wall || PB.night2;
-  return `<rect y="300" width="1080" height="1000" fill="${wall}"/>
+  return `<rect y="0" width="1080" height="1300" fill="${wall}"/>
   ${o.win === false ? '' : `<path d="M700 470h290v470h-290z" fill="${PB.win}"/><circle cx="880" cy="590" r="60" fill="${PB.moon}"/><path d="M845 470v470M700 700h290" stroke="${wall}" stroke-width="16"/><path d="M700 940l-420 680h860l-150-680z" fill="${PB.win}" opacity=".3"/>`}
-  <rect y="1290" width="1080" height="340" fill="${o.floor || PB.floor}"/><path d="M0 1290h1080v34h-1080z" fill="${PB.floor2}"/>
+  <rect y="1290" width="1080" height="640" fill="${o.floor || PB.floor}"/><path d="M0 1290h1080v34h-1080z" fill="${PB.floor2}"/>
   ${o.tree ? `<path d="M130 640l110 250h-60l100 250h-300l100-250h-60z" fill="${PB.greenS}"/><path d="M130 640l110 250h-60l100 250h-150z" fill="${PB.green}"/><rect x="115" y="1140" width="30" height="60" fill="#3A2418"/>` : ''}`;
 }
 function shadowB(x, w = 260) { return `<path d="M${x} 1545l${-w} 90v30l${w + 30}-110z" fill="#000" opacity=".35"/>`; }

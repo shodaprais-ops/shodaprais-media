@@ -7,7 +7,7 @@ function sceneInit() { letterboxB(); }
 const SCENE_SVG = `<g id="sA"></g><rect id="flash" width="1080" height="1920" fill="#FFF6D8" opacity="0"/>`;
 function shotA(t, tag) {
   const z = 1 + .04 * t, b = Math.abs(Math.sin(t * 3)) * 10;
-  let s = `<rect y="300" width="1080" height="1330" fill="${PB.night}"/>
+  let s = `<rect y="0" width="1080" height="1920" fill="${PB.night}"/>
   <path d="M380 300h200l220 940h-640z" fill="${PB.gold}" opacity=".10"/><ellipse cx="480" cy="1240" rx="300" ry="46" fill="${PB.gold}" opacity=".18"/>`;
   s += `<g transform="translate(540 1240) scale(${z}) translate(-540 -1240)">${giftB(450, 1240 - b, 1.7, 0, tag)}</g>`;
   s += pill('12 MONTHS', 300, 560, pop(t, W(0, 3)), -5, PB.white);

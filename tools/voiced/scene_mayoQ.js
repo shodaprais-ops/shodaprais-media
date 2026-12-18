@@ -7,7 +7,7 @@ function sceneInit() { letterboxB(); }
 const SCENE_SVG = `<g id="sA"></g><rect id="flash" width="1080" height="1920" fill="#FFF6D8" opacity="0"/>`;
 function fridge(t) {
   const z = t >= W(0, 6) - .1 ? 1 + .25 * eio(cl((t - W(0, 6) + .1) / .6)) : 1 + .03 * t;
-  let s = `<rect y="300" width="1080" height="1330" fill="#FFD35C"/><rect x="140" y="380" width="800" height="1160" fill="#EEF4F6"/><rect x="540" y="380" width="400" height="1160" fill="#D5E0E6"/>
+  let s = `<rect y="0" width="1080" height="1920" fill="#FFD35C"/><rect x="140" y="380" width="800" height="1160" fill="#EEF4F6"/><rect x="540" y="380" width="400" height="1160" fill="#D5E0E6"/>
   <circle cx="540" cy="700" r="420" fill="#fff" opacity=".35" filter="url(#glow)"/>`;
   [640, 900, 1160].forEach(y => s += `<rect x="160" y="${y}" width="760" height="14" fill="#B9C8D0"/>`);
   s += `<rect x="200" y="520" width="140" height="120" fill="${PB.red}"/><rect x="380" y="560" width="90" height="80" fill="#F2E6C4"/><rect x="700" y="500" width="110" height="140" fill="#7AD08F"/>
@@ -37,32 +37,32 @@ function kitchen(t, k) {
   return s;
 }
 function shop(t, k, n) {
-  let s = `<rect y="300" width="1080" height="1330" fill="#3B4A9A"/>`;
+  let s = `<rect y="0" width="1080" height="1920" fill="#3B4A9A"/>`;
   for (let i = 0; i < 40; i++) s += `<circle cx="${(i * 137 + t * 40 * (1 + i % 3)) % 1080}" cy="${330 + ((i * 211) + t * 120 * (1 + i % 2)) % 1260}" r="${3 + i % 3}" fill="#fff" opacity=".6"/>`;
   s += `<rect x="120" y="560" width="840" height="760" fill="#3A2E4A"/><rect x="540" y="560" width="420" height="760" fill="#2C2238"/><rect x="200" y="680" width="680" height="520" fill="#F4E9C8" opacity=".9"/>
   <rect x="160" y="470" width="760" height="110" fill="${PB.red}"/><text x="540" y="545" text-anchor="middle" class="u8" font-size="54" fill="${PB.white}">SHOP ${n}</text>`;
   [820, 980, 1140].forEach(y => { s += `<rect x="220" y="${y}" width="640" height="10" fill="#B59D6E"/>`; for (let i = 0; i < 6; i++) s += i % 2 ? `<rect x="${240 + i * 105}" y="${y - 70}" width="60" height="70" fill="none" stroke="#C9B48A" stroke-width="4" stroke-dasharray="10 8"/>` : `<rect x="${240 + i * 105}" y="${y - 70}" width="60" height="70" fill="${[PB.green, PB.blue, PB.mustard][i % 3]}"/>`; });
-  s += `<rect y="1320" width="1080" height="300" fill="#2C356F"/>` + shadowB(820, 200) + `<g transform="translate(820 1545) scale(-1.2 1.2)">${dadB2({ eyes: t >= W(k, 2) ? 'shock' : 'narrow' })}</g>`;
+  s += `<rect y="1320" width="1080" height="600" fill="#2C356F"/>` + shadowB(820, 200) + `<g transform="translate(820 1545) scale(-1.2 1.2)">${dadB2({ eyes: t >= W(k, 2) ? 'shock' : 'narrow' })}</g>`;
   s += `<g transform="translate(470 960) rotate(-12) scale(${pop(t, W(k, 2) - .05, .35)})"><rect x="-230" y="-60" width="460" height="120" fill="none" stroke="${PB.red}" stroke-width="12"/><text y="26" text-anchor="middle" class="u8" font-size="72" fill="${PB.red}">SOLD OUT</text></g>`;
   return s;
 }
 function lastJar(t) {
-  let s = `<rect y="300" width="1080" height="1330" fill="#07080F"/><path d="M460 300h160l260 1000h-680z" fill="${PB.gold}" opacity=".14"/>`;
+  let s = `<rect y="0" width="1080" height="1920" fill="#07080F"/><path d="M460 300h160l260 1000h-680z" fill="${PB.gold}" opacity=".14"/>`;
   s += `<rect x="200" y="1200" width="680" height="16" fill="#5A4A30"/>` + jarB(540, 1200, 1.5, eo(cl((t - W(4, 2)) / .5)));
   s += pill('SHOP 5', 400, 455, pop(t, L(4)), -3, PB.gold);
   if (t >= W(4, 3)) s += pill('LAST JAR', 540, 620, pop(t, W(4, 3)), 3, PB.white);
   return s;
 }
 function duel(t) {
-  let s = `<rect y="300" width="1080" height="1330" fill="#000"/>` + eyesB(330, 560, t, { look: 18 }) + `<g transform="translate(0 1930) scale(1 -1)"><g transform="translate(1080 0) scale(-1 1)">${eyesB(330, 560, t, { skin: '#C9875E', skinS: '#9C6140', look: 18 })}</g></g>`;
+  let s = `<rect y="0" width="1080" height="1920" fill="#000"/>` + eyesB(0, 890, t, { look: 18 }) + `<g transform="translate(0 1930) scale(1 -1)"><g transform="translate(1080 0) scale(-1 1)">${eyesB(0, 890, t, { skin: '#C9875E', skinS: '#9C6140', look: 18 })}</g></g>`;
   s += `<rect y="890" width="1080" height="150" fill="#000"/>` + jarB(540, 1035, .72 * pop(t, W(5, 2) - .05), 1);
   s += `<g transform="translate(540 965) scale(${Math.max(0, pop(t, W(5, 0) - .05, .4) - pop(t, W(5, 2) - .15, .3))}) rotate(-6)"><rect x="-90" y="-56" width="180" height="112" fill="${PB.red}"/><text y="34" text-anchor="middle" class="u8" font-size="88" fill="${PB.white}">VS</text></g>`;
   return s;
 }
 function hero(t) {
-  let s = `<rect y="300" width="1080" height="1330" fill="${PB.night}"/>`; let r = '';
+  let s = `<rect y="0" width="1080" height="1920" fill="${PB.night}"/>`; let r = '';
   for (let i = 0; i < 14; i++) { const a = i / 14 * 360 + t * 12; r += `<path d="M540 800L${540 + 1400 * Math.cos((a - 4) * Math.PI / 180)} ${800 + 1400 * Math.sin((a - 4) * Math.PI / 180)}L${540 + 1400 * Math.cos((a + 4) * Math.PI / 180)} ${800 + 1400 * Math.sin((a + 4) * Math.PI / 180)}z" fill="${PB.gold}"/>`; }
-  s += `<g opacity=".16">${r}</g><rect y="1480" width="1080" height="150" fill="${PB.floor}"/>`;
+  s += `<g opacity=".16">${r}</g><rect y="1480" width="1080" height="450" fill="${PB.floor}"/>`;
   s += `<g transform="translate(540 1560) scale(1.6)">${dadB2({ arms: 'up', eyes: 'closed', mouth: 'open' })}</g>` + jarB(540, 560, .9, 1);
   s += pill('VICTORY', 280, 600, pop(t, W(6, 1)), -3, PB.gold);
   return s;

@@ -28,9 +28,9 @@ function shotGive(t, k) {
   return `<g transform="translate(540 1100) scale(${1 + .03 * (t - L(k))}) translate(-540 -1100)">${s}</g>`;
 }
 function shotMomEyes(t) {
-  let s = `<rect y="300" width="1080" height="1330" fill="#000"/>` + eyesB(330, 600, t, { stache: false, look: -16 });
-  s += `<path d="M0 330h1080v70q-540-40-1080 0z" fill="#3A2418"/>`;
-  s += `<rect y="960" width="1080" height="640" fill="${PB.night2}"/>`;
+  let s = `<rect y="0" width="1080" height="1920" fill="#000"/>` + eyesB(0, 930, t, { stache: false, look: -16 });
+  s += `<path d="M0 0h1080v130q-540-70-1080 0z" fill="#3A2418"/>`;
+  s += `<rect y="960" width="1080" height="960" fill="${PB.night2}"/>`;
   for (let i = 0; i < 5; i++) s += billB(380 + i * 70, 1260 - i * 10, 1.6, -10 + i * 5, i < 1 ? '20' : i < 2 ? '50' : '100');
   s += `<path d="M0 945h1080M0 975h1080" stroke="${PB.gold}" stroke-width="6"/>`;
   return s;

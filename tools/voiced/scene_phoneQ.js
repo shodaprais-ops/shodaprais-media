@@ -5,7 +5,7 @@ const END = LE(8) + .05;
 const CAP_OPTS = { capY: 1330, darkHeader: true };
 function sceneInit() { letterboxB(); }
 const SCENE_SVG = `<g id="sA"></g><rect id="flash" width="1080" height="1920" fill="#FFF6D8" opacity="0"/>`;
-function bg(t, red = 0) { return `<rect y="300" width="1080" height="1330" fill="${PB.night}"/><circle cx="540" cy="960" r="620" fill="${red ? '#6B1A22' : PB.night2}" opacity="${red ? .55 + .15 * Math.sin(t * 9) : 1}" filter="url(#glow)"/>`; }
+function bg(t, red = 0) { return `<rect y="0" width="1080" height="1920" fill="${PB.night}"/><circle cx="540" cy="960" r="620" fill="${red ? '#6B1A22' : PB.night2}" opacity="${red ? .55 + .15 * Math.sin(t * 9) : 1}" filter="url(#glow)"/>`; }
 function hand(x, y, s) { return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-230 260q-30-120 40-200l60 40q-50 60-30 160z" fill="${PB.skin}"/><path d="M190 -80q60 10 50 60l-40 10zM200 20q60 10 50 60l-40 10zM200 120q60 10 50 60l-40 10z" fill="${PB.skinS}"/></g>`; }
 function lockScreen() { return `<rect width="320" height="640" fill="#E9B8C9"/><circle cx="160" cy="420" r="90" fill="#F4D35E"/><circle cx="110" cy="380" r="44" fill="#E8738A"/><circle cx="210" cy="380" r="44" fill="#E8738A"/><circle cx="160" cy="470" r="44" fill="#E8738A"/><text x="160" y="150" text-anchor="middle" class="u8" font-size="76" fill="#fff">23:59</text>`; }
 function shotA(t) {
