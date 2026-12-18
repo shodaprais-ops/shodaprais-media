@@ -1,5 +1,8 @@
 // ===== Style B (graphic cinematic): flat shapes, light/shadow halves, no outlines. Feet at (0,0), height ~560*s =====
-const PB = { night: '#14182E', night2: '#1D2342', moon: '#E9E3C9', floor: '#2A1F3A', floor2: '#3A2B4E', skin: '#E2A97E', skinS: '#B97A55', white: '#EDE6D6', whiteS: '#B9B2C4', hair: '#1A1420', red: '#D8432F', redS: '#9E2E22', gold: '#F2B33D', green: '#2E6B4F', greenS: '#1F4A37', plum: '#4E3B63', plumS: '#36284A', blue: '#3D6FB5', blueS: '#2A4E85', mustard: '#D99A2B', mustardS: '#A8741A' };
+const PB = { night: '#14182E', night2: '#1D2342', moon: '#E9E3C9', floor: '#2A1F3A', floor2: '#3A2B4E', skin: '#E2A97E', skinS: '#B97A55', white: '#EDE6D6', whiteS: '#B9B2C4', hair: '#1A1420', red: '#D8432F', redS: '#9E2E22', gold: '#F2B33D', green: '#2E6B4F', greenS: '#1F4A37', plum: '#4E3B63', plumS: '#36284A', blue: '#3D6FB5', blueS: '#2A4E85', mustard: '#D99A2B', mustardS: '#A8741A', win: '#2B3566' };
+// brighter daytime theme (18.12 feedback: less dark, stronger colour). Call useDay() at the top of a scene.
+const DAY = { night: '#8FD3F4', night2: '#FFE3B8', moon: '#FFF1A8', floor: '#D9925B', floor2: '#B8743F', win: '#BFEAFF', white: '#FFF8EC', whiteS: '#E2D6C6', green: '#2FA36B', greenS: '#1E7A4E', red: '#F0452C', redS: '#C2311D', gold: '#FFC23D', blue: '#2F7FE0', blueS: '#1F5FB0', plum: '#7A4FB3', plumS: '#5A3A8A' };
+function useDay() { Object.assign(PB, DAY); }
 function faceB(o = {}) { // head centred (0,-500), r~50
   const e = o.eyes || 'normal';
   let eyes;
@@ -99,7 +102,7 @@ function garlandB(y0, sag, lit = true, n = 11) {
 function roomB(o = {}) { // night living room, picture area 330..1600; o.wall, o.tree, o.win
   const wall = o.wall || PB.night2;
   return `<rect y="300" width="1080" height="1000" fill="${wall}"/>
-  ${o.win === false ? '' : `<path d="M700 470h290v470h-290z" fill="#2B3566"/><circle cx="880" cy="590" r="60" fill="${PB.moon}"/><path d="M845 470v470M700 700h290" stroke="${wall}" stroke-width="16"/><path d="M700 940l-420 680h860l-150-680z" fill="#2B3566" opacity=".3"/>`}
+  ${o.win === false ? '' : `<path d="M700 470h290v470h-290z" fill="${PB.win}"/><circle cx="880" cy="590" r="60" fill="${PB.moon}"/><path d="M845 470v470M700 700h290" stroke="${wall}" stroke-width="16"/><path d="M700 940l-420 680h860l-150-680z" fill="${PB.win}" opacity=".3"/>`}
   <rect y="1290" width="1080" height="340" fill="${o.floor || PB.floor}"/><path d="M0 1290h1080v34h-1080z" fill="${PB.floor2}"/>
   ${o.tree ? `<path d="M130 640l110 250h-60l100 250h-300l100-250h-60z" fill="${PB.greenS}"/><path d="M130 640l110 250h-60l100 250h-150z" fill="${PB.green}"/><rect x="115" y="1140" width="30" height="60" fill="#3A2418"/>` : ''}`;
 }
