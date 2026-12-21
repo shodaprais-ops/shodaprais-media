@@ -40,7 +40,7 @@ function sceneRender(t) {
   // family lineup (from "who did this")
   if (t >= tWho) {
     const pt = t >= tDog;
-    let f = Zp(woman({ dress: '#3D6FB5', apron: 'url(#dots)', arms: pt ? 'point' : 'rest', mouth: pt ? 'flat' : 'smile' }), 480, 1600, 1.9, true);
+    let f = Zp(woman({ dress: '#3D6FB5', apron: 'url(#dots)', arms: pt ? 'point' : 'rest', mouth: pt ? 'flat' : 'smile' }), 480, 1600, 1.9, false);
     f += `<g transform="translate(320 1330) scale(2.2) translate(-80 -60)">${mascot({ arms: pt ? 'up' : 'rest', eyes: pt ? 'closed' : 'shock', mouth: pt ? 'flat' : 'o', tilt: pt ? 12 : -6 })}</g>`;
     if (pt) f += `<path d="M380 1330l-120 60" stroke="#121212" stroke-width="10" stroke-linecap="round"/>`;
     f += `<g transform="translate(60 1560) scale(1.5)">${dog({ eyes: pt ? 'wide' : 'normal' })}</g>`;
@@ -57,16 +57,16 @@ function sceneRender(t) {
   if (inG) {
     const al = t >= W(1, 2) ? pop(t, W(1, 2)) : 0;
     setHTML('dadG', Zp(dad({ arms: 'hold', eyes: al ? 'shock' : 'normal', mouth: al ? 'open' : 'flat' }), 400, 1560, 2.6));
-    setHTML('alert', al ? `<g transform="translate(420 520) scale(${al})"><text text-anchor="middle" class="u8" font-size="220" fill="#FFE14D" stroke="#121212" stroke-width="10" paint-order="stroke">!</text></g><g transform="translate(540 380) scale(${al})">${pill('+4°C DETECTED', 0, 0, 1, -4, '#FF5A4D', '#fff')}</g>` : '');
+    setHTML('alert', al ? `<g transform="translate(420 760) scale(${al})"><text text-anchor="middle" class="u8" font-size="220" fill="#FFE14D" stroke="#121212" stroke-width="10" paint-order="stroke">!</text></g><g transform="translate(540 620) scale(${al})">${pill('+4°C DETECTED', 0, 0, 1, -4, '#FF5A4D', '#fff')}</g>` : '');
   }
   // labels
   let lab = '';
-  if (win(t, W(0, 1), L(1))) lab += pill('SOMEBODY TOUCHED IT', 540, 470, pop(t, W(0, 1)), -3, '#FF5A4D', '#fff');
-  if (win(t, t22, L(3))) lab += pill('22°C ?!', 540, 470, pop(t, t22), -5, '#FF5A4D', '#fff');
-  if (win(t, t18, L(6))) lab += pill('18°C', 540, 470, pop(t, t18), 4, '#7EC3F0', '#121212');
-  if (win(t, tS1, L(7))) lab += pill('SWEATER 1', 540, 470, pop(t, tS1), -4);
-  if (win(t, tS2, L(8))) lab += pill('SWEATER 2', 540, 470, pop(t, tS2), 4);
-  if (win(t, L(8), END)) { lab += pill('HEATING: $$$', 540, 430, pop(t, W(8, 0)), -4, '#FF5A4D', '#fff'); if (t > W(8, 3)) lab += pill('SWEATERS: FREE', 540, 530, pop(t, W(8, 3)), 3); }
+  if (win(t, W(0, 1), L(1))) lab += pill('SOMEBODY TOUCHED IT', 540, 560, pop(t, W(0, 1)), -3, '#FF5A4D', '#fff');
+  if (win(t, t22, L(3))) lab += pill('22°C ?!', 540, 560, pop(t, t22), -5, '#FF5A4D', '#fff');
+  if (win(t, t18, L(6))) lab += pill('18°C', 540, 560, pop(t, t18), 4, '#7EC3F0', '#121212');
+  if (win(t, tS1, L(7))) lab += pill('SWEATER 1', 540, 560, pop(t, tS1), -4);
+  if (win(t, tS2, L(8))) lab += pill('SWEATER 2', 540, 560, pop(t, tS2), 4);
+  if (win(t, L(8), END)) { lab += pill('HEATING: $$$', 540, 540, pop(t, W(8, 0)), -4, '#FF5A4D', '#fff'); if (t > W(8, 3)) lab += pill('SWEATERS: FREE', 540, 640, pop(t, W(8, 3)), 3); }
   setHTML('labels', inG ? '' : lab);
   // camera
   let s = 1.04 + .01 * Math.sin(t * .7), cx = 540, cy = 980;
@@ -74,9 +74,9 @@ function sceneRender(t) {
   else if (inG) { s = 1.05 + .15 * eio(cl((t - W(1, 2)) / .4)); cx = 420; cy = 1000; }
   else if (t < tWho) { s = 1.5; cx = 750; cy = 700; }
   else if (t < t18 - .2) { s = 1.0; cx = 540; cy = 1050; }
-  else if (t < tS1) { s = 1.45; cx = 750; cy = 700; }
+  else if (t < L(6)) { s = 1.45; cx = 750; cy = 700; }
   else { s = 1.1 + .03 * (t >= tS2); cx = 700; cy = 1150; }
-  camera({ s, cx, cy, dx: sx, dy: sy });
+  camera({ s, cx, cy, dx: sx, dy: sy }); screenLayer('labels');
 }
 function sfxEvents() {
   return { end: END, trombone: LE(9) + .12, events: [['ding', W(0, 1)], ['whoosh', L(1) - .1], ['boom', W(1, 2)], ['whoosh', L(2) - .1], ['thud', L(2)], ['pop', W(4, 3)], ['boing', W(4, 3) + .1], ['ticks', W(5, 5), W(5, 5) + .5], ['pop', W(6, 3)], ['pop', W(7, 3)], ['ding', W(8, 3)], ['wipe', END]] };

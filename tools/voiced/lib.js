@@ -176,6 +176,7 @@ function initPage() {
 function camera(c) {
   const s = c.s ?? 1; let cx = c.cx ?? 540, cy = c.cy ?? 900;
   if (c.clamp !== false && s >= 1) { cx = cl(cx, 540 / s, 1080 - 540 / s); cy = cl(cy, 900 / s, 1920 - 1020 / s); }
+  window.CAM = { s, cx, cy, dx: c.dx || 0, dy: c.dy || 0 };
   $('cam').setAttribute('transform', `translate(${540 + (c.dx || 0)} ${900 + (c.dy || 0)}) scale(${s}) translate(${-cx} ${-cy})`);
 }
 function shake(t, t0, dur = .45, amp = 18) { if (t < t0 || t > t0 + dur) return [0, 0]; const k = 1 - (t - t0) / dur; return [amp * k * Math.sin(t * 90), amp * .7 * k * Math.cos(t * 77)]; }
@@ -220,3 +221,5 @@ function pill(txt, x, y, s = 1, rot = -4, bg = '#FFE14D', fg = '#121212') {
 }
 function render(t) { sceneRender(t); commonRender(t, typeof CAP_OPTS !== 'undefined' ? CAP_OPTS : {}); }
 window.render = render;
+
+function screenLayer(id, k = 1.35) { const c = window.CAM; if (!c) return; $(id).setAttribute('transform', `translate(${c.cx} ${c.cy}) scale(${1 / c.s}) translate(${-540 - c.dx} ${-900 - c.dy}) translate(540 600) scale(${k}) translate(-540 -600)`); }
