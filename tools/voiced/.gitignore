@@ -1,0 +1,7 @@
+*.wav
+*_built.html
+*_lines.json
+*_sfx.json
+*_st_*.jpg
+*_tmp.mp4
+*_words.json
