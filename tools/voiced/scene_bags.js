@@ -24,7 +24,7 @@ const SCENE_SVG = `
 <g id="far" opacity="0"><rect width="1080" height="1920" fill="#3E5A7A"/><rect width="1080" height="1920" fill="url(#damask)" opacity=".3"/>
  <rect y="1300" width="1080" height="620" fill="#7A5A44"/><g filter="url(#sh)"><rect x="100" y="1080" width="880" height="260" rx="50" fill="url(#sofaG)" stroke="#121212" stroke-width="5"/></g>
  <g id="momFar"></g><g id="ears"></g>
- <text x="540" y="430" text-anchor="middle" class="u8" font-size="44" fill="#F4EEE2" opacity=".85">3 ROOMS AWAY</text></g>
+ <text x="540" y="1250" text-anchor="middle" class="u8" font-size="56" fill="#F4EEE2" opacity=".9">3 ROOMS AWAY</text></g>
 <g id="labels"></g>`;
 function sceneRender(t) {
   const tReveal = W(1, 1), t400 = W(2, 2), tDad = L(4), tFar = L(5), tBack = L(6), t98 = W(7, 4);
@@ -63,15 +63,15 @@ function sceneRender(t) {
     const hear = W(5, 2);
     setHTML('momFar', Zp(woman({ dress: '#3D6FB5', apron: 'url(#dots)', arms: 'rest', mouth: t > hear ? 'flat' : 'smile' }), 540, 1420, 2.6));
     const e = t > hear ? pop(t, hear) : 0;
-    setHTML('ears', e ? `<g transform="translate(540 640) scale(${e})"><text text-anchor="middle" class="u8" font-size="200" fill="#FFE14D" stroke="#121212" stroke-width="10" paint-order="stroke">!</text></g>` + [0, 1, 2].map(i => `<path d="M${380 - i * 40} ${760 - i * 10}q-30 40 0 80M${700 + i * 40} ${760 - i * 10}q30 40 0 80" stroke="#FFE14D" stroke-width="10" fill="none" stroke-linecap="round" opacity="${1 - i * .3}"/>`).join('') : '');
+    setHTML('ears', e ? `<g transform="translate(540 700) scale(${e * .8})"><text text-anchor="middle" class="u8" font-size="200" fill="#FFE14D" stroke="#121212" stroke-width="10" paint-order="stroke">!</text></g>` + [0, 1, 2].map(i => `<path d="M${380 - i * 40} ${760 - i * 10}q-30 40 0 80M${700 + i * 40} ${760 - i * 10}q30 40 0 80" stroke="#FFE14D" stroke-width="10" fill="none" stroke-linecap="round" opacity="${1 - i * .3}"/>`).join('') : '');
   }
   // labels
   let lab = '';
-  if (win(t, W(0, 5), tReveal)) lab += pill('SACRED OBJECT', 540, 760, pop(t, W(0, 5)), -4);
-  if (win(t, tReveal, L(2))) lab += pill('THE BAG OF BAGS', 540, 760, pop(t, tReveal), -4);
-  if (win(t, t400, L(3))) lab += pill('BAGS: 400', 540, 760, pop(t, t400), 4, '#FF5A4D', '#fff');
-  if (win(t, W(3, 2), L(4))) lab += pill('USED: 0', 540, 760, pop(t, W(3, 2)), -4);
-  if (win(t, t98, END)) lab += pill('SINCE 1998', 700, 1380, pop(t, t98), 6, '#FF5A4D', '#fff');
+  if (win(t, W(0, 5), tReveal)) lab += pill('SACRED OBJECT', 540, 600, pop(t, W(0, 5)), -4);
+  if (win(t, tReveal, L(2))) lab += pill('THE BAG OF BAGS', 540, 600, pop(t, tReveal), -4);
+  if (win(t, t400, L(3))) lab += pill('BAGS: 400', 540, 600, pop(t, t400), 4, '#FF5A4D', '#fff');
+  if (win(t, W(3, 2), L(4))) lab += pill('USED: 0', 540, 600, pop(t, W(3, 2)), -4);
+  if (win(t, t98, END)) lab += pill('SINCE 1998', 540, 600, pop(t, t98), 6, '#FF5A4D', '#fff');
   setHTML('labels', inFar ? '' : lab);
   // camera
   let s = 1.06 + .01 * Math.sin(t * .7), cx = 540, cy = 1100;
@@ -80,7 +80,7 @@ function sceneRender(t) {
   else if (t < tBack) { s = 1.1; cx = 560; cy = 1350; }
   else { s = 1.18 + .04 * eio(cl((t - t98) / .4)); cx = 520; cy = 1330; }
   if (inFar) { s = 1 + .2 * eio(cl((t - W(5, 2)) / .4)); cx = 540; cy = 1000; }
-  camera({ s, cx, cy, dx: sx, dy: sy });
+  camera({ s, cx, cy, dx: sx, dy: sy }); screenLayer('labels');
 }
 function sfxEvents() {
   return { end: END, trombone: LE(8) + .12, events: [['ding', W(0, 5)], ['pop', W(1, 1)], ['boom', W(2, 2)], ['pop', W(3, 2)], ['whoosh', L(5) - .1], ['ding', W(5, 2)], ['thud', L(6)], ['pop', W(7, 4)], ['wipe', END]] };
