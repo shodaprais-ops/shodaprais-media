@@ -81,6 +81,20 @@ function luka(o={}){const c=LU;let s='';
   s+=shape('M-50 -226q50 -20 100 0q14 40 12 94q-62 18 -124 0q-2 -54 12 -94z',c.tee,S('M-70 -196h140M-70 -164h140','#FFE14D',13)+F('M34 -240q14 60 4 120h50v-120z',c.tee2,'opacity=".55"'));
   s+=(o.scarf||'')+o.arms(c)+G(lukaHead(o),`translate(0 -298) rotate(${o.tilt||0})`);
   return s;}
+// ===== NEIGHBOUR RATKA =====
+const RA={skin:'#F1CDB0',sk2:'#D8A07F',hair:'#8C8794',cur:'#FF86B3',robe:'#6CC3E8',robe2:'#4498C2'};
+function ratkaHead(o={}){const c=RA;let s=ears(50,4,c.skin,c.sk2);
+  s+=shape('M-52 -30q0 -46 52 -46t52 46q4 44 -8 70q-16 34 -44 44q-28 -10 -44 -44q-12 -26 -8 -70z',c.skin,F('M28 -84q24 90 -18 180h60v-180z',c.sk2,'opacity=".5"'));
+  s+=shape('M-56 -26q-6 -58 56 -62q62 4 56 62q-20 -30 -56 -30t-56 30z',c.hair);
+  [[-56,-46,-50],[-32,-80,-24],[0,-92,0],[32,-80,24],[56,-46,50]].forEach(([x,y,a])=>s+=G(shape('M-20 -14q20 -8 40 0v28q-20 8 -40 0z',c.cur,S('M-8 -16v32M6 -16v32','#D9588A',5)),`translate(${x} ${y}) rotate(${a})`));
+  s+=ft(o)+eye(-22,-2,20,24,o,c.skin,'#E2B393',1)+eye(22,-2,20,24,o,c.skin,'#E2B393',1)+brows(o,24,-34,26,'#6B6472',7);
+  s+=mouth(o.mouth||'smirk',0,54,14)+shape('M-9 6q-14 30 -4 40q12 8 24 -2q6 -12 -8 -38z',c.skin,F('M4 0h20v50h-16z',c.sk2,'opacity=".6"'));
+  return s+S('M-40 22q4 8 12 8M40 22q-4 8 -12 8','#C08868',4)+'</g>';}
+function ratka(o={}){const c=RA;let s='';
+  s+=limb('M-24 -90v60',24,c.skin)+limb('M24 -90v60',24,c.skin,c.sk2)+slip(-28,'#FF86B3',-1)+slip(28,'#FF86B3')+`<circle cx="-44" cy="-26" r="13" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="44" cy="-26" r="13" fill="#fff" stroke="${INK}" stroke-width="5"/>`;
+  s+=shape('M-18 -470h36v60h-36z',c.sk2)+shape('M-60 -420q60 -24 120 0q30 150 38 336q-98 26 -196 0q8 -186 38 -336z',c.robe,F('M34 -440q30 180 20 380h80v-380z',c.robe2)+S('M-110 -360l220 120M-110 -280l220 120M-110 -200l220 120M110 -360l-220 120M110 -280l-220 120M110 -200l-220 120','#A9E0F5',4)+S('M-90 -262q90 22 180 0','#FF86B3',18));
+  s+=S('M-40 -424l40 110l40 -110')+S('M0 -314v236')+shape('M-14 -266l-26 62l16 8l14 -50l14 50l16 -8l-22 -62z','#FF86B3')+o.arms(c)+G(ratkaHead(o),`translate(0 -500) rotate(${o.tilt||0})`);
+  return s;}
 // ===== BUREK THE CAT =====
 function cat(o={}){const c='#F08A2C',d='#C9621A';let s='';
   s+=limb('M66 -26q70 10 62 -50q-6 -26 -28 -16',26,c,d);
@@ -90,4 +104,4 @@ function cat(o={}){const c='#F08A2C',d='#C9621A';let s='';
   return s;}
 function catHead(o={}){const c='#F08A2C',d='#C9621A';return shape('M-62 -24l-6 -56q30 6 42 26zM62 -24l6 -56q-30 6 -42 26z',c)+shape('M-70 0q0 -52 70 -54q70 2 70 54q-4 46 -70 48q-66 -2 -70 -48z',c,F('M36 -60h50v120h-50z',d,'opacity=".7"')+S('M-14 -54v18M0 -56v22M14 -54v18',d,8)+F(ell(0,26,34,22),'#FFE3BE'))+
     eye(-28,-6,17,17,{lid:.45,...o},c,d)+eye(28,-6,17,17,{lid:.45,...o},c,d)+shape('M-8 12h16l-8 9z','#E2574F')+(o.mouth?mouth(o.mouth,0,32,13):S('M0 22q-10 14 -20 4M0 22q10 14 20 4',INK,5))+S('M-48 18l-34 -4M-48 28l-34 6M48 18l34 -4M48 28l34 6',INK,4);}
-module.exports={eye,grandpa,grandpaHead,mom,momHead,dad,dadHead,luka,lukaHead,cat,catHead,GP,MO,DA,LU};
+module.exports={eye,grandpa,grandpaHead,mom,momHead,dad,dadHead,luka,lukaHead,ratka,ratkaHead,cat,catHead,GP,MO,DA,LU};

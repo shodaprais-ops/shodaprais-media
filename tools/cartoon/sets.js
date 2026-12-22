@@ -50,5 +50,16 @@ function front(){let s=`<defs>${LG('sf','#18204F','#6B6CB4')}</defs>`+rc(0,0,170
   const fen=(a,b)=>rep(Math.floor((b-a)/46),i=>g(`M${a+i*46} 1560v-130l16 -22l16 22v130z`,'#4E9C94')+F(`M${a+i*46} 1432l16 -24l16 24q-16 10 -32 0z`,'#fff'))+ln(`M${a} 1470h${b-a}M${a} 1530h${b-a}`,'#3B7A73',9);
   s+=F('M0 1560h1700v360h-1700z','#E4ECF8')+fen(0,640)+fen(1080,1700)+[660,1040].map(x=>bx(x-34,1390,68,180,'#D9D3C6',3)+bx(x-44,1376,88,22,'#C9C3BA',3)).join('')+lion(660,1380)+lion(1040,1380,1);
   return s+light('lw',850,1150,1100,'#FFD890',.6,'#1A1F58',.42);}
+// ---- GOSTI: hallway-living room (bedroom door is drawn by the animation at x 1110-1390, y 560-1340) and the oven corner
+const check=(a,b)=>{const ys=[1340,1385,1450,1540,1660,1820,1990];let s=rc(0,1340,1700,580,a);for(let j=0;j<6;j++)for(let i=-10;i<10;i++)if((i+j)&1){const X=(k,y)=>850+k*(120+110*(y-1340)/580);s+=F(`M${X(i,ys[j])} ${ys[j]}L${X(i+1,ys[j])} ${ys[j]}L${X(i+1,ys[j+1])} ${ys[j+1]}L${X(i,ys[j+1])} ${ys[j+1]}z`,b);}return s;};
+function hall(){let s=rc(0,0,1700,1345,'#F2A277')+rep(15,i=>rc(i*120,0,58,1345,'#EC9568'))+check('#FBF0DA','#5FA9A0')+g('M-10 1306h1720v36h-1720z','#FFF3DC');
+  s+=bx(300,470,330,380,'#FFF6E3',6)+clipTo(R(318,488,294,344,2),rc(300,470,330,380,'#9FD0F0')+F('M290 800q80 -80 180 -20q90 -60 180 10v90h-360z','#F4F8FC'))+ln('M465 488v344M318 630h294','#E9D6AE',9)+bx(278,844,374,26,'#FFF6E3',5)+g('M280 456q46 200 -10 370h-34v-370zM650 456q-46 200 10 370h34v-370z','#D8432F')+bx(230,438,470,22,'#A8683A',10);
+  s+=frame(760,520,230,270,'#D9A441',F('M-300 -300h600v600h-600z','#C9A98B')+G(c.dadHead({mouth:'smile'}),'translate(-46 24) scale(.56)')+G(c.momHead({mouth:'grin',lid:.1}),'translate(50 30) scale(.56)'));
+  s+=bx(740,1090,290,260,'#A8683A',8)+bx(760,1112,250,100,'#B87545',6)+ci(885,1162,10,'#FFE08A')+bx(760,1228,250,100,'#B87545',6)+ci(885,1278,10,'#FFE08A')+g('M730 1086h310l-28 44l-28 -20l-28 20l-28 -20l-28 20l-28 -20l-28 20l-28 -20l-28 20l-28 -20l-28 20z','#FFFDF6')+flower(885,1086,'#F08AA0')+bx(1440,700,200,240,'#D9A441',100)+g(R(1458,718,164,204,82),'#CDE9F0');
+  return s+light('lh',850,700,1200,'#FFF3CC',.65);}
+function oven(){let s=rc(0,0,1700,1345,'#BFE3E0')+rep(19,i=>ln(`M${i*92} 0V1345`,'#A3CFCB',4))+rep(15,j=>ln(`M0 ${j*92}H1700`,'#A3CFCB',4))+check('#FBF0DA','#D98A6A');
+  s+=[[60,'#E4803A'],[300,'#E4803A'],[1180,'#E4803A'],[1420,'#E4803A']].map(([x,f])=>bx(x,300,230,360,f,6)+ci(x+200,600,10,'#FFE08A')).join('')+g('M640 200h420v240l80 90h-580l80 -90z','#D9DEE6',F('M900 190h300v350h-200z','#B4BCC9'));
+  s+=bx(0,940,560,420,'#E4803A',4)+bx(1140,940,600,420,'#E4803A',4)+[40,300,1180,1440].map(x=>bx(x,990,230,330,'#F09A55',6)+ln(`M${x+70} 1030h90`,'#FFE08A',10)).join('')+g('M-10 910h1720v36h-1720z','#E8D2A6')+bx(560,930,580,420,'#EEF1F5',6)+[640,730,970,1060].map(x=>ci(x,972,17,'#3B3F50')).join('')+bx(790,952,120,40,'#2A4236',4);
+  return s+light('lo',850,900,1200,'#FFF3CC',.5);}
 const wrap=s=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1920" width="1700" height="1920" style="display:block">${s}</svg>`;
-module.exports={room,front,wrap,WIN,dark,LG,g,ln,R,rc,bx,ci,tx,rep,brick,light};
+module.exports={room,front,hall,oven,ell,wrap,WIN,dark,LG,g,ln,R,rc,bx,ci,tx,rep,brick,light};

@@ -42,7 +42,7 @@ VO=np.zeros(N);vo,_=sf.read('v.wav');VO[:min(N,len(vo))]=vo[:N]
 ev=lp(np.abs(VO),6,1);duck=1-.45*np.clip(ev/(max(ev.max(),1e-9)*.35),0,1)
 tt=np.arange(N)/SR;gate=np.clip((be+.3-tt)/.4,0,1)
 for a,b in EV.get('mute',[]):gate*=1-np.clip(np.minimum((tt-a)/.15,(b-tt)/.3),0,1)
-L*=duck*gate;R*=duck*gate
+bg_=EV.get('bed',1);L*=duck*gate*bg_;R*=duck*gate*bg_
 for e in EV['events']:
     k,t0=e[0],e[1];A=lambda s,g,p=0:add(s,t0,g,p,True)
     if k=='pop':n=int(.12*SR);A(np.sin(ph(np.linspace(500,950,n)))*env(n,.002,.04),.16)
@@ -59,6 +59,21 @@ for e in EV['events']:
     elif k=='meow':
         n,x=X(.62);u=x/.62;p=ph((520+380*np.sin(np.pi*np.minimum(1,u*1.15))-60*u)*(1+.012*np.sin(2*np.pi*7*x)));A(lp(sum(h*np.sin((j+1)*p) for j,h in enumerate([1,.8,.55,.4,.22,.12])),1400,1)*np.minimum(1,x/.03)*np.clip((.62-x)/.22,0,1),.17,-.35)
     elif k=='wind':n,x=X(e[2]);w=nz(n);A((lp(hp(w,250),750)+.5*lp(hp(w,700),1300)*np.sin(2*np.pi*.8*x)**2)*np.sin(np.pi*x/e[2])**.8,e[3])
+    elif k=='ding':A(np.concatenate([tone(nf(76),.55,.5,(1,.4,.15),.002)[:int(.45*SR)],tone(nf(72),1.,.7,(1,.4,.15),.002)]),.4)
+    elif k=='slam':n,x=X(.45);A(np.sin(ph(150*np.exp(-x*9)+45))*env(n,.001,.1)+.7*lp(nz(n),1700)*env(n,.0008,.045),.95)
+    elif k=='plate':
+        for q in range(e[2]):n,x=X(.35);add(sum(a*np.sin(2*np.pi*f*rng.uniform(.9,1.2)*x)*np.exp(-x/d) for f,a,d in [(1650,.6,.07),(2740,.4,.05),(4100,.25,.03)])+tickp(n),t0+q*.07,.16,rng.uniform(-.3,.3),True)
+    elif k=='shine':
+        for q,mm in enumerate([84,88,91,96]):add(tone(nf(mm),.7,.3,(1,.2),.002),t0+q*.07,.07,.2,True)
+    elif k=='crunch':
+        n=int(.13*SR);s_=np.zeros(n)
+        for _ in range(9):i=rng.integers(0,n-400);s_[i:i+400]+=nz(400)*np.exp(-np.arange(400)/90)*rng.uniform(.4,1)
+        A(lp(hp(s_,700),5200),.6)
+    elif k=='crash':
+        n,x=X(1.5);A(lp(nz(n),900)*np.minimum(1,x/.004)*np.exp(-x/.32),.9);A(thud(),1.1)
+        for q in range(16):add(thud(.12)+.5*tickp(int(.12*SR)),t0+.05+rng.uniform(0,.8),rng.uniform(.15,.45),rng.uniform(-.6,.6),True)
+    elif k=='sniff':
+        for q in (0,.2):n,x=X(.15);add(hp(nz(n),1500)*np.sin(np.pi*x/.15),t0+q,.1,-.2,True)
     elif k=='cork':n,x=X(.3);A(np.sin(ph(260+900*np.exp(-x*38)))*env(n,.0008,.05)+.5*tickp(n),.7);m,y=X(.9);add(hp(nz(m),4000)*np.exp(-y*4),t0+.04,.05,0,True)
 add(trombone([58,57,56,55]),EV.get('trombone',DUR+5),.17,0,True)
 mix=np.stack([L+VO*.95+FX[:,0],R+VO*.95+FX[:,1]],1);mix/=max(1e-9,np.abs(mix).max())/.89
