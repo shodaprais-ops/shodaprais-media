@@ -53,7 +53,7 @@
     "en-080"
    ]
   ],
-  "windsor": "en-079"
+  "windsor": "ep-drzi"
  },
  "2026-12-25": {
   "buffer": [
@@ -62,7 +62,7 @@
     "voiced-bank"
    ]
   ],
-  "windsor": "en-082"
+  "windsor": "ep-jar"
  },
  "2026-12-26": {
   "buffer": [
@@ -71,7 +71,7 @@
     "en-078"
    ]
   ],
-  "windsor": "en-083"
+  "windsor": "ep-istina"
  },
  "2026-12-27": {
   "buffer": [
@@ -79,6 +79,15 @@
     "19:15",
     "en-084"
    ]
-  ]
+  ],
+  "windsor": "en-079"
+ },
+ "2026-12-28": {
+  "buffer": [],
+  "windsor": "en-082"
+ },
+ "2026-12-29": {
+  "buffer": [],
+  "windsor": "en-083"
  }
 }
