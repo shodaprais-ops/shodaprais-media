@@ -30,7 +30,7 @@ def trombone(notes,dur=.3):
         p=ph(nf(m)*vib*np.where(t<.04,.96+t,1));out.append(lp(sum(h*np.sin((j+1)*p) for j,h in enumerate([1,.7,.5,.35,.2,.1]))*np.minimum(1,t/.03)*np.minimum(1,(d-t)/.08),1800))
     return np.concatenate(out)
 bpm=EV.get('bpm',96);beat=60/bpm;sw=beat*.62;be=EV['end'];prog=[(48,[60,64,67]),(53,[65,69,72]),(55,[62,67,71]),(48,[60,64,67])];bar=0;t=.15
-while t<be:
+while t<be and not EV.get('theme'):
     root,ch=prog[bar%4]
     for b in range(4):
         tb=t+b*beat
@@ -38,6 +38,31 @@ while t<be:
         add(lp(tone(nf([root,root+7,root+12,root+7][b]-12),.5,.22,(1,.5,.2,.1)),900),tb,.30);add(tone(nf(ch[(b+bar)%3]+12),.4,.12,(1,0,.25,0,.08),.002),tb+sw,.085,.3*(1 if b%2 else -1))
         m=int(.07*SR);z=hp(nz(m),5000)*env(m,.004,.02);add(z,tb,.05,-.4);add(z,tb+sw,.035,-.4)
     t+=4*beat;bar+=1
+
+if EV.get('theme')=='serija':
+    def strn(m0,m1,d,vib=5.6,dep=.011,fc=2600):
+        n,x=X(d);f=nf(m0)*2**((m1-m0)/12*np.clip(x/.09,0,1))*(1+dep*np.sin(2*np.pi*vib*x)*np.clip((x-.12)/.25,0,1));p=ph(f)
+        return lp(sum(np.sin((j+1)*p+j)/(j+1)**1.05 for j in range(9)),fc)*np.minimum(1,x/.05)*np.minimum(1,(d-x)/.09)
+    TH=np.zeros(N+SR*4);b=60/84
+    def put(sig,t,g):i=int(t*SR);j=min(len(TH),i+len(sig));TH[i:j]+=sig[:j-i]*g if j>i else 0
+    ch=[[50,57,62,65],[51,58,63,67],[48,55,63,67],[50,57,62,66]]
+    mel=[(74,1.5),(75,.5),(78,1),(75,1),(79,1.5),(78,.5),(75,2),(72,.5),(74,.5),(75,1),(79,1),(75,1),(78,.75),(75,.25),(74,3)]
+    t=0
+    while t<DUR:
+        for k,c_ in enumerate(ch):
+            n,x=X(4*b+.05);trem=.6+.4*np.sin(2*np.pi*7*x)
+            for q in c_:put(lp(sum(np.sin(2*np.pi*nf(q)*(1+e)*(j+1)*x)/(j+1) for j in range(6) for e in (-.002,.002)),1500)*trem*np.minimum(1,x/.12)*np.minimum(1,(x[-1]-x)/.12),t+k*4*b,.05)
+            for h in range(4):put(tone(nf(c_[0]-12),.6,.25,(1,.5,.25)),t+(k*4+h)*b,.22);put(tone(nf(c_[1+h%3]+12),.5,.3,(1,.4,.1)),t+(k*4+h+.5)*b,.07)
+        tm=t;pv=mel[0][0]
+        for m_,d_ in mel:put(strn(pv,m_,d_*b+.05),tm,.2);tm+=d_*b;pv=m_
+        t+=16*b
+    TH=TH[:N];tt_=np.arange(N)/SR;lev=np.full(N,.2)
+    for a,b_,g in EV['tv']:lev+=(g-lev)*np.clip(np.minimum((tt_-a)/.05,(b_-tt_)/.05),0,1)
+    TH*=lev*2.0;L+=TH;R+=np.roll(TH,int(.011*SR))
+    for k,t0 in enumerate(EV['stings']):
+        n,x=X([.4,.4,.75][k]);r_=[38,41,44][k]
+        sg=lp(sum(np.sin(2*np.pi*nf(r_+q)*(j+1)*x)/(j+1) for q in (0,12,15,18,24) for j in range(6)),2200)*np.minimum(1,x/.006)*np.exp(-x/[.2,.2,.22][k])
+        add(sg,t0,.16,0,True);add(thud(.5),t0,.8,0,True)
 VO=np.zeros(N);vo,_=sf.read('v.wav');VO[:min(N,len(vo))]=vo[:N]
 ev=lp(np.abs(VO),6,1);duck=1-.45*np.clip(ev/(max(ev.max(),1e-9)*.35),0,1)
 tt=np.arange(N)/SR;gate=np.clip((be+.3-tt)/.4,0,1)
@@ -74,6 +99,21 @@ for e in EV['events']:
         for q in range(16):add(thud(.12)+.5*tickp(int(.12*SR)),t0+.05+rng.uniform(0,.8),rng.uniform(.15,.45),rng.uniform(-.6,.6),True)
     elif k=='sniff':
         for q in (0,.2):n,x=X(.15);add(hp(nz(n),1500)*np.sin(np.pi*x/.15),t0+q,.1,-.2,True)
+    elif k in('ring','ringw'):
+        n,x=X(e[2]);w=sum(np.sin(2*np.pi*f*x) for f in (988,1319))*(np.sin(2*np.pi*11*x)>0);w=lp(w,6000)*np.minimum(1,(e[2]-x)/.05)
+        if k=='ringw':w=lp(w,500,3)*(1+.6*np.sin(2*np.pi*6*x))*2.2;[A(np.sin(ph(260+700*u_))*env(len(u_),.004,.05),.3) for u_ in []]
+        A(w,.12 if k=='ring' else .2)
+        if k=='ringw':
+            for q in range(5):m=int(.1*SR);y=np.arange(m)/SR;add(np.sin(ph(260+3800*y))*env(m,.003,.04),t0+.08+q*.13,.25,0,True)
+    elif k=='splash':n,x=X(.6);A(hp(lp(nz(n),4500),500)*np.minimum(1,x/.01)*np.exp(-x/.13),.5);A(np.sin(ph(420*np.exp(-x*9)+130))*env(n,.002,.12),.5)
+    elif k=='honk':n,x=X(.55);p=ph(230+50*np.sin(np.pi*x/.55)+16*np.sin(2*np.pi*27*x));A(lp(sum(np.sin((j+1)*p)/(j+1)**.6 for j in range(8)),1700)*np.minimum(1,x/.03)*np.minimum(1,(.55-x)/.12),.13)
+    elif k=='clap':n,x=X(.2);A(hp(lp(nz(n),3800),500)*np.exp(-x/.028),.75);A(thud(.15),.4)
+    elif k=='splat':n,x=X(.4);A(lp(nz(n),1300)*np.minimum(1,x/.004)*np.exp(-x/.07),1.0);A(np.sin(ph(300*np.exp(-x*12)+60))*env(n,.002,.1),.6)
+    elif k=='motor':n,x=X(e[2]);p=ph(48+26*np.minimum(1,x/.6)+3*np.sin(2*np.pi*9*x));A(lp(sum(np.sin((j+1)*p)/(j+1)**.7 for j in range(10))*(1+.3*nz(n)),900)*np.minimum(1,x/.3)*np.minimum(1,(e[2]-x)/.25),.15)
+    elif k=='beep':n,x=X(.12);A(np.sin(2*np.pi*1040*x)*np.minimum(1,np.minimum(x,.12-x)/.006),.08,.3)
+    elif k=='snip':
+        for q in (0,.07):n,x=X(.06);add(hp(nz(n),4000)*np.exp(-x/.012)+.5*np.sin(2*np.pi*3400*x)*np.exp(-x/.015),t0+q,.4,0,True)
+    elif k=='scrub':n,x=X(.2);A(hp(lp(nz(n),6000),1800)*np.sin(np.pi*x/.2)*(.6+.4*np.sin(2*np.pi*60*x)),.09*e[2])
     elif k=='cork':n,x=X(.3);A(np.sin(ph(260+900*np.exp(-x*38)))*env(n,.0008,.05)+.5*tickp(n),.7);m,y=X(.9);add(hp(nz(m),4000)*np.exp(-y*4),t0+.04,.05,0,True)
 add(trombone([58,57,56,55]),EV.get('trombone',DUR+5),.17,0,True)
 mix=np.stack([L+VO*.95+FX[:,0],R+VO*.95+FX[:,1]],1);mix/=max(1e-9,np.abs(mix).max())/.89

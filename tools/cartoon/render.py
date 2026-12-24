@@ -14,7 +14,7 @@ async def main():
             for f in sorted(x for x in os.listdir('.') if x.startswith('bg_') and x.endswith('.html')):
                 h=open(f).read()
                 if FONT not in h: open(f,'w').write(FONT+WARM+h)
-                pg=await b.new_page(viewport={'width':1700,'height':1920},device_scale_factor=1.6); await pg.goto(f'file://{os.getcwd()}/{f}'); await pg.wait_for_timeout(200); await pg.screenshot(path=f[:-5]+'.png'); await pg.close()
+                pg=await b.new_page(viewport={'width':1700,'height':int(os.environ.get('BH',1920))},device_scale_factor=1.6); await pg.goto(f'file://{os.getcwd()}/{f}'); await pg.wait_for_timeout(200); await pg.screenshot(path=f[:-5]+'.png'); await pg.close()
         else:
             bg=[x[:-4] for x in os.listdir('.') if x.startswith('bg_') and x.endswith('.png')]
             pn=f'page_{os.getpid()}.html'
