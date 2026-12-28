@@ -75,8 +75,8 @@ function lukaHead(o={}){const c=LU;let s=ears(76,8,c.skin,c.sk2,1.1);
   if((o.mouth||'grin')==='grin')s+=`<path d="M4 54h10v9h-10z" fill="#5B1A24"/>`;
   return s+'</g>';}
 function luka(o={}){const c=LU;let s='';
-  s+=limb('M-26 -90v62',26,c.skin)+limb('M26 -90v62',26,c.skin,c.sk2)+G(shape('M-15 -9h30v18h-30z','#FFF3DC'),'translate(26 -64) rotate(-16)');
-  s+=limb('M-26 -34v6',28,'#FFFDF6')+limb('M26 -34v6',28,'#FFFDF6')+[-1,1].map(k=>G(shape('M-22 -28h32q8 10 26 12q14 6 10 16h-68z','#D8352F',F('M-28 -7h90v10h-90z','#FFFDF6')),`translate(${k*30} 0) scale(${k} 1)`)).join('');
+  const lf=o.lift||0,lx=-26-lf*62,ly=-28-lf*46;s+=limb(lf?`M-26 -96Q${-30-lf*66} ${-96-lf*14} ${lx} ${ly-8}`:'M-26 -90v62',26,c.skin)+limb('M26 -90v62',26,c.skin,c.sk2)+G(shape('M-15 -9h30v18h-30z','#FFF3DC'),'translate(26 -64) rotate(-16)');
+  s+=(lf?'':limb('M-26 -34v6',28,'#FFFDF6'))+limb('M26 -34v6',28,'#FFFDF6')+[-1,1].map(k=>G(shape('M-22 -28h32q8 10 26 12q14 6 10 16h-68z','#D8352F',F('M-28 -7h90v10h-90z','#FFFDF6')),`translate(${k<0&&lf?lx-4:k*30} ${k<0&&lf?ly+26:0}) rotate(${k<0?lf*24:0}) scale(${k} 1)`)).join('');
   s+=shape('M-56 -140q-4 40 -4 66h52l8 -30l8 30h52q0 -26 -4 -66z',c.sh,F('M30 -150h50v90h-34z',c.sh2));
   s+=shape('M-50 -226q50 -20 100 0q14 40 12 94q-62 18 -124 0q-2 -54 12 -94z',c.tee,S('M-70 -196h140M-70 -164h140','#FFE14D',13)+F('M34 -240q14 60 4 120h50v-120z',c.tee2,'opacity=".55"'));
   s+=(o.scarf||'')+o.arms(c)+G(lukaHead(o),`translate(0 -298) rotate(${o.tilt||0})`);
@@ -93,8 +93,27 @@ function ratkaHead(o={}){const c=RA;let s=ears(50,4,c.skin,c.sk2);
 function ratka(o={}){const c=RA;let s='';
   s+=limb('M-24 -90v60',24,c.skin)+limb('M24 -90v60',24,c.skin,c.sk2)+slip(-28,'#FF86B3',-1)+slip(28,'#FF86B3')+`<circle cx="-44" cy="-26" r="13" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="44" cy="-26" r="13" fill="#fff" stroke="${INK}" stroke-width="5"/>`;
   s+=shape('M-18 -470h36v60h-36z',c.sk2)+shape('M-60 -420q60 -24 120 0q30 150 38 336q-98 26 -196 0q8 -186 38 -336z',c.robe,F('M34 -440q30 180 20 380h80v-380z',c.robe2)+S('M-110 -360l220 120M-110 -280l220 120M-110 -200l220 120M110 -360l-220 120M110 -280l-220 120M110 -200l-220 120','#A9E0F5',4)+S('M-90 -262q90 22 180 0','#FF86B3',18));
-  s+=S('M-40 -424l40 110l40 -110')+S('M0 -314v236')+shape('M-14 -266l-26 62l16 8l14 -50l14 50l16 -8l-22 -62z','#FF86B3')+o.arms(c)+G(ratkaHead(o),`translate(0 -500) rotate(${o.tilt||0})`);
+  s+=S('M-40 -424l40 110l40 -110')+S('M0 -314v236')+shape('M-14 -266l-26 62l16 8l14 -50l14 50l16 -8l-22 -62z','#FF86B3')+(o.coat?shape('M-64 -424q64 -26 128 0q36 160 44 326q-106 30 -216 0q8 -166 44 -326z','#8C5A3C',F('M34 -440q30 180 20 380h90v-380z','#6B4029')+S('M0 -400v330','#4E2D1C',7))+shape('M-66 -430q66 44 132 0l8 44q-74 50 -148 0z','#E9D3B0',S('M-50 -404q50 30 100 0','#C9AE86',6))+[-320,-240,-160].map(y=>`<circle cx="18" cy="${y}" r="9" fill="#FFE08A" stroke="${INK}" stroke-width="4"/>`).join(''):'')+o.arms(c)+G(ratkaHead(o),`translate(0 -500) rotate(${o.tilt||0})`);
   return s;}
+
+// ===== LENA =====
+const LE={skin:'#FBD9C0',sk2:'#E6AE8E',hair:'#E8935A',hair2:'#F5B27E',coat:'#FFD23F',coat2:'#E0A91A',pan:'#3C5A4C',pan2:'#2A4236'};
+function lenaHead(o={}){const c=LE;let s='';const f='M-52 -22q0 -52 52 -52t52 52q4 42 -10 66q-16 28 -42 30q-26 -2 -42 -30q-14 -24 -10 -66z';
+  s+=shape('M-66 40q-14 -60 -8 -84q8 -56 74 -58q66 2 74 58q6 24 -8 84q-20 10 -36 0h-60q-16 10 -36 0z',c.hair,F('M44 -110h50v170h-44z','#C9723C'));
+  s+=shape(f,c.skin,F('M30 -80q22 90 -16 164h56v-164z',c.sk2,'opacity=".45"'));
+  s+=shape('M-58 -4q-8 -78 58 -80q66 2 58 80q-6 -16 -8 -32q-50 6 -100 0q-2 16 -8 32z',c.hair,S('M-34 -44q4 -22 14 -28M0 -44v-28M34 -44q-4 -22 -14 -28',c.hair2,5));
+  s+=ft(o)+eye(-23,4,16,19,o,c.skin,'#EFC2A4',1)+eye(23,4,16,19,o,c.skin,'#EFC2A4',1);
+  const b=o.brow??0,bl=o.bl??0;s+=S(`M-36 ${-24-bl-b*5}q12 -6 24 ${b*10}M36 ${-24-bl-b*5}q-12 -6 -24 ${b*10}`,'#B8632E',6);
+  s+=`<g fill="none" stroke="${INK}" stroke-width="5"><circle cx="-23" cy="4" r="25"/><circle cx="23" cy="4" r="25"/></g>`+S('M-48 0l-6 -4M48 0l6 -4',INK,5);
+  s+=[[-34,34],[-26,38],[34,34],[26,38]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.8" fill="#D07A50"/>`).join('')+S('M-3 18q-6 10 4 12',INK,5)+mouth(o.mouth||'smile',0,48,14);
+  return s+'</g>';}
+function lena(o={}){const c=LE;let s='';
+  s+=limb('M-26 -260q-4 110 -4 220',40,c.pan)+limb('M26 -260q4 110 4 220',40,c.pan,c.pan2);
+  s+=[-1,1].map(k=>G(shape('M-24 -50h40v14q12 10 28 14q14 8 10 22h-78z','#A9673B',F('M-30 -8h100v12h-100z','#5E3822'))+S('M-4 -38h18M0 -26h20','#FFF3DC',4),`translate(${k*36} 0) scale(${k} 1)`)).join('');
+  s+=shape('M-18 -610h36v60h-36z',c.sk2)+shape('M-58 -566q58 -26 116 0q28 150 36 296q-94 26 -188 0q8 -146 36 -296z',c.coat,F('M36 -580q28 160 16 340h70v-340z',c.coat2));
+  s+=S('M0 -560v300')+[-510,-450,-390,-330].map(y=>`<circle cx="14" cy="${y}" r="6" fill="#fff" stroke="${INK}" stroke-width="4"/>`).join('')+S('M-70 -340h34M36 -340h34',INK,6);
+  s+=shape('M-50 -574q50 34 100 0l6 30q-56 34 -112 0z','#D8553A',S('M-40 -548q40 20 80 0','#FFF3DC',5))+shape('M16 -536l34 -8l10 78l-32 6z','#D8553A',S('M22 -480l40 -8','#FFF3DC',5));
+  return s+o.arms(c)+G(lenaHead(o),`translate(0 -640) rotate(${o.tilt||0})`);}
 // ===== BUREK THE CAT =====
 function cat(o={}){const c='#F08A2C',d='#C9621A';let s='';
   s+=limb('M66 -26q70 10 62 -50q-6 -26 -28 -16',26,c,d);
@@ -104,4 +123,4 @@ function cat(o={}){const c='#F08A2C',d='#C9621A';let s='';
   return s;}
 function catHead(o={}){const c='#F08A2C',d='#C9621A';return shape('M-62 -24l-6 -56q30 6 42 26zM62 -24l6 -56q-30 6 -42 26z',c)+shape('M-70 0q0 -52 70 -54q70 2 70 54q-4 46 -70 48q-66 -2 -70 -48z',c,F('M36 -60h50v120h-50z',d,'opacity=".7"')+S('M-14 -54v18M0 -56v22M14 -54v18',d,8)+F(ell(0,26,34,22),'#FFE3BE'))+
     eye(-28,-6,17,17,{lid:.45,...o},c,d)+eye(28,-6,17,17,{lid:.45,...o},c,d)+shape('M-8 12h16l-8 9z','#E2574F')+(o.mouth?mouth(o.mouth,0,32,13):S('M0 22q-10 14 -20 4M0 22q10 14 20 4',INK,5))+S('M-48 18l-34 -4M-48 28l-34 6M48 18l34 -4M48 28l34 6',INK,4);}
-module.exports={eye,grandpa,grandpaHead,mom,momHead,dad,dadHead,luka,lukaHead,ratka,ratkaHead,cat,catHead,GP,MO,DA,LU};
+module.exports={lena,lenaHead,LE,eye,grandpa,grandpaHead,mom,momHead,dad,dadHead,luka,lukaHead,ratka,ratkaHead,cat,catHead,GP,MO,DA,LU};

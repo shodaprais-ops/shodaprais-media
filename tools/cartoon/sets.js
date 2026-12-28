@@ -93,3 +93,37 @@ function drive(){let s=`<defs>${LG('sd','#7CC7F2','#D8F1FB')}</defs>`+rc(0,0,170
   return s+light2('ld',850,800,1500,'#FFFBE8',.4,'#4A5AA0',.18);}
 const wrap2=s=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 2400" width="1700" height="2400" style="display:block">${s}</svg>`;
 Object.assign(module.exports,{living,bath,drive,cab,CAB,wrap2,frame,flower,flowerWall,light2});
+// ---- 28.12: RUSKA kitchen, New Year (fridge and wall calendar are drawn by the animation). World 1700x2400
+function feast(){let s=rc(0,0,1700,1345,'#5FBF95')+rep(17,i=>ln(`M${i*104} 0V1345`,'#4FAD84',5))+rep(14,j=>ln(`M0 ${j*104-20}H1700`,'#4FAD84',5))+rep(8,i=>G(F('M0 -20l20 20l-20 20l-20 -20z','#FFE9A8'),`translate(${104*(2*i+1)} ${84+104*8})`))+check2('#FFF3DC','#E8785A')+g('M-10 1306h1720v36h-1720z','#FFF9EC');
+  s+=bx(470,440,340,400,'#FFF6E3',6)+clipTo(R(488,458,304,364,2),rc(470,440,340,400,'#2B3A72')+rep(26,i=>`<circle cx="${490+(i*67)%300}" cy="${460+(i*113)%350}" r="${3+i%3}" fill="#fff" opacity=".85"/>`)+F('M460 780q80 -70 180 -16q80 -60 180 10v80h-360z','#DCE6FA'))+ln('M640 458v364M488 610h304','#E9D6AE',9)+g('M452 426q50 200 -10 420h-40v-420zM828 426q-50 200 10 420h36v-420z','#D8432F')+bx(396,404,488,24,'#A8683A',10)+bx(450,836,380,26,'#FFF6E3',5);
+  // counter, stove, shelf
+  s+=bx(-20,960,1130,390,'#F2B04A',4)+[10,220,430,640,850].map(x=>bx(x,1010,190,310,'#F7C66E',6)+ln(`M${x+60} 1050h70`,'#A8683A',10)).join('')+g('M-30 930h1150v36h-1150z','#FFF3DC')+bx(60,470,300,24,'#A8683A',4)+[90,160,230,300].map((x,i)=>g(`M${x-26} 468v-62q0 -10 8 -12h36q8 2 8 12v62z`,['#C6331F','#E8A21C','#5E8C3A','#7B2D55'][i])+g(`M${x-22} 378h44v18h-44z`,'#FFF3DC')).join('')+bx(60,650,300,24,'#A8683A',4)+[110,200,290].map((x,i)=>g(`M${x-34} 590h68l-8 58h-52z`,['#FFFDF6','#8FD6E8','#FF8FB0'][i])).join('');
+  s+=g('M900 928v-90h110v90z','#3D86D3')+g('M890 838h130v16h-130z','#2B62A5')+ln('M930 838l-14 -80M955 838v-90M980 838l16 -76','#B87545',9);
+  return s+light2('lf',850,820,1300,'#FFF3CC',.6,'#1A4A50',.25);}
+// fridge: o 0 closed .. 1 open, inn = drawn on the shelves (world coordinates)
+const FR=[1140,430,420,910];
+const fridge=(o,inn='')=>{const [x,y,w,h]=FR;let s=bx(x-10,y-10,w+20,h+24,'#C9D6E2',26)+rc(x+8,y+8,w-16,h-16,'#EAF7FF')+(o>.02?inn:'');
+  const v=1-o*1.42,door=bx(0,0,w,h,'#F4F8FB',22)+ln(`M0 ${h*.3}h${w}`,'#B4C4D4',7)+bx(26,h*.12,18,120,'#8E99A8',8)+bx(26,h*.36,18,190,'#8E99A8',8)+G(bx(-54,-40,108,80,'#FFE14D',4)+tx('2027',0,10,28,'#D8432F'),`translate(${w*.6} ${h*.17}) rotate(-6)`)+ci(w*.42,h*.46,20,'#D8432F')+ci(w*.7,h*.52,20,'#3D86D3')+G(rc(-46,-36,92,72,'#FFFDF6')+S('M-30 14q30 -50 60 0','#3F9A6A',7)+ci(20,-14,10,'#FFC83D'),`translate(${w*.56} ${h*.62}) rotate(5)`);
+  return s+G(door,`translate(${x+w} ${y}) scale(${v.toFixed(3)} 1) translate(${-w} 0)`);};
+Object.assign(module.exports,{feast,fridge,FR,plank2,check2,tree,door});
+// ---- 28.12: KOJ E? hallway with the front door (the door itself is drawn by the animation at x 1060-1390, y 470-1340)
+function entry(){let s=rc(0,0,1700,1345,'#F7B84B')+rep(15,i=>rc(i*120,0,58,1345,'#F2AB38'))+rc(0,900,1700,446,'#FFF3DC')+rep(17,i=>ln(`M${i*104} 910V1306`,'#E6D3AC',5))+g('M-10 884h1720v26h-1720z','#C9883A')+plank2('#A9653C','#87502E')+g('M-10 1306h1720v36h-1720z','#FFF9EC');
+  s+=bx(120,470,380,30,'#A8683A',6)+[170,260,350,440].map(x=>ln(`M${x} 500q0 34 22 26`,'#5A525E',9)).join('')+g('M128 530q42 -34 84 0l18 330q-60 18 -120 0z','#3F9A6A')+g('M306 530q42 -34 88 0l20 300q-64 18 -128 0z','#8C5A3C')+g('M424 524q30 -12 44 10l-6 150l-40 -4z','#D8432F')+bx(110,1210,400,130,'#A8683A',8)+rep(3,i=>g(`M${140+i*124} 1206q-6 -30 24 -32h26q22 4 26 32z`,['#FF8FB0','#8A5A38','#D8352F'][i]));
+  s+=frame(600,520,250,300,'#D9A441',F('M-300 -300h600v600h-600z','#8FCBE0')+G(c.lukaHead({}),'translate(0 40) scale(.8)'))+bx(610,1090,250,250,'#A8683A',8)+bx(630,1112,210,96,'#B87545',6)+ci(735,1160,10,'#FFE08A')+flower(690,1090,'#FF8FB0')+bx(760,1050,70,40,'#D8432F',8);
+  s+=g('M960 1360h540l70 190h-690z','#D8432F')+tx('WELCOME',1220,1480,58,'#FFE9A8')+bx(1450,640,90,130,'#FFF6E3',6)+ci(1495,690,20,'#E8C15A');
+  return s+light2('le',850,800,1300,'#FFF3CC',.55,'#4A2040',.28);}
+Object.assign(module.exports,{entry});
+
+// ---- 28.12: KAFE sitting room (armchair and low table are drawn by the animation), time of day: 0 evening, 1 sunrise
+function salon(m){let s=flowerWall(m?'#F0A08A':'#EF8F7C',m?'#E8917A':'#E67F6C')+plank2('#A96A40','#87502E')+g('M-10 1306h1720v36h-1720z','#FFF3DC')+g('M200 1450h1300l150 560h-1600z','#3D86B5')+g('M250 1480h1200l120 490h-1440z','#8FD6E8')+rep(7,i=>g(`M${420+i*140} 1720l56 -66l56 66l-56 66z`,'#FFF3DC'));
+  s+=bx(620,440,380,420,'#FFF6E3',6)+clipTo(R(638,458,344,384,2),rc(620,440,380,420,m?'#FFB36B':'#2B3A72')+(m?ci(810,740,80,'#FFE98A',0):ci(900,540,30,'#FFF3D0',0)+rep(20,i=>`<circle cx="${640+(i*67)%340}" cy="${460+(i*113)%350}" r="${3+i%3}" fill="#fff" opacity=".85"/>`))+F('M600 800q100 -80 220 -20q90 -60 200 10v100h-420z',m?'#FFE3CC':'#DCE6FA'))+ln('M810 458v384M638 620h344','#E9D6AE',9)+g('M600 426q50 210 -10 440h-40v-440zM1020 426q-50 210 10 440h36v-440z','#4E9C94')+bx(546,400,528,24,'#A8683A',10)+bx(598,856,424,26,'#FFF6E3',5);
+  s+=frame(1160,520,300,250,'#D9A441',F('M-300 -300h600v600h-600z','#C9A98B')+G(c.dadHead({mouth:'smile'}),'translate(-60 20) scale(.6)')+G(c.momHead({mouth:'grin',lid:.1}),'translate(62 26) scale(.6)'))+bx(1130,1010,420,330,'#A8683A',8)+bx(1150,1036,186,280,'#B87545',5)+bx(1350,1036,186,280,'#B87545',5)+ci(1320,1176,10,'#FFE08A')+ci(1366,1176,10,'#FFE08A')+flower(1450,1010,'#FFE14D')+bx(1180,930,130,80,'#D8432F',12)+ci(1245,970,22,'#FFF3DC');
+  s+=ln('M170 1340V640','#A8683A',14)+g('M70 640q20 -150 60 -160h80q40 10 60 160z','#FFE08A')+g('M110 1340h120l-14 -26h-92z','#8C5A3C');
+  return s+(m?light2('lm',810,700,1300,'#FFD98A',.7,'#8A3A60',.2):light2('ln2',200,640,1300,'#FFE9A8',.62,'#2A1A50',.4));}
+Object.assign(module.exports,{salon});
+// ---- 28.12: NE MRDAJ grandparents-style den, night, for the old TV
+function den(){let s=rc(0,0,1700,1345,'#4FA9C4')+rep(17,i=>rep(11,j=>G(ci(0,0,30,'#5FB8D2',0)+ci(0,0,16,'#F2994A',0)+ci(0,0,7,'#FFE9A8',0),`translate(${i*110+(j%2)*55} ${70+j*122})`)))+plank2('#B06E42','#8C5331')+g('M-10 1306h1720v36h-1720z','#FFF3DC')+g('M150 1500h1400l150 520h-1700z','#8E3F6A')+g('M210 1530h1280l120 450h-1520z','#F2994A')+rep(9,i=>ci(300+i*140,1750,34,i%2?'#FFE9A8':'#8E3F6A',0));
+  s+=bx(1130,430,330,400,'#FFF6E3',6)+clipTo(R(1148,448,294,364,2),rc(1130,430,330,400,'#1F2A5E')+ci(1380,520,30,'#FFF3D0',0)+rep(26,i=>`<circle cx="${1150+(i*67)%290}" cy="${450+(i*113)%350}" r="${4+i%3}" fill="#fff" opacity=".9"/>`)+F('M1120 770q80 -70 180 -16q80 -60 180 10v80h-360z','#DCE6FA'))+ln('M1295 448v364M1148 600h294','#E9D6AE',9)+g('M1112 416q50 200 -10 420h-40v-420zM1480 416q-50 200 10 420h36v-420z','#D8432F')+bx(1056,396,488,24,'#A8683A',10)+bx(1110,826,370,26,'#FFF6E3',5);
+  s+=frame(330,480,360,270,'#D9A441',F('M-300 -300h600v600h-600z','#E9C98F')+G(r.grandmaHead({eyes:'happy'}),'translate(-70 26) scale(.7)')+G(c.grandpaHead({lid:.5}),'translate(80 22) scale(.74)'))+bx(60,560,170,24,'#A8683A',4)+g('M90 558v-60q50 -30 100 0v60z','#3F9A6A')+ci(140,520,12,'#FFE08A');
+  return s+light2('ldn',850,1100,1200,'#FFE9C0',.55,'#1A1A50',.42);}
+Object.assign(module.exports,{den});
