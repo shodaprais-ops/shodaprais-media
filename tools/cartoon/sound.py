@@ -109,7 +109,7 @@ for e in EV['events']:
     elif k=='honk':n,x=X(.55);p=ph(230+50*np.sin(np.pi*x/.55)+16*np.sin(2*np.pi*27*x));A(lp(sum(np.sin((j+1)*p)/(j+1)**.6 for j in range(8)),1700)*np.minimum(1,x/.03)*np.minimum(1,(.55-x)/.12),.13)
     elif k=='clap':n,x=X(.2);A(hp(lp(nz(n),3800),500)*np.exp(-x/.028),.75);A(thud(.15),.4)
     elif k=='splat':n,x=X(.4);A(lp(nz(n),1300)*np.minimum(1,x/.004)*np.exp(-x/.07),1.0);A(np.sin(ph(300*np.exp(-x*12)+60))*env(n,.002,.1),.6)
-    elif k=='motor':n,x=X(e[2]);p=ph(48+26*np.minimum(1,x/.6)+3*np.sin(2*np.pi*9*x));A(lp(sum(np.sin((j+1)*p)/(j+1)**.7 for j in range(10))*(1+.3*nz(n)),900)*np.minimum(1,x/.3)*np.minimum(1,(e[2]-x)/.25),.15)
+    elif k=='motor':n,x=X(e[2]);p=ph(48+26*np.minimum(1,x/.6)+3*np.sin(2*np.pi*9*x));A(lp(sum(np.sin((j+1)*p)/(j+1)**.7 for j in range(10))*(1+.3*nz(n)),900)*np.minimum(1,x/.3)*np.minimum(1,(e[2]-x)/.25),e[3] if len(e)>3 else .15)
     elif k=='beep':n,x=X(.12);A(np.sin(2*np.pi*1040*x)*np.minimum(1,np.minimum(x,.12-x)/.006),.08,.3)
     elif k=='snip':
         for q in (0,.07):n,x=X(.06);add(hp(nz(n),4000)*np.exp(-x/.012)+.5*np.sin(2*np.pi*3400*x)*np.exp(-x/.015),t0+q,.4,0,True)
@@ -122,6 +122,13 @@ for e in EV['events']:
     elif k=='whistle':
         for q in (0,.16):n,x=X(.13);add(np.sin(2*np.pi*2350*x+3*np.sin(2*np.pi*38*x))*np.minimum(1,np.minimum(x,.13-x)/.01),t0+q,.07,.1,True)
     elif k=='zap':n,x=X(.18);A(lp(nz(n),6000)*np.exp(-x/.05)+np.sign(np.sin(2*np.pi*110*x))*.3*np.exp(-x/.04),.4)
+    elif k=='snore':
+        d_=e[2];n,x=X(d_);u=x/d_;am=.5+.5*np.sign(np.sin(ph(np.interp(u,[0,.7,1],[22,34,26]))));am=lp(am,300);f=np.interp(u,[0,.6,1],[62,96,70]);A((lp(sum(np.sin((j+1)*ph(f))/(j+1)**.5 for j in range(14)),1500)+.8*lp(hp(nz(n),200),1600))*am*np.minimum(1,x/.05)*np.minimum(1,(d_-x)/.06)*np.sin(np.pi*np.minimum(1,u*1.0+.02))**.4,e[3])
+        n,x=X(.42);A(np.sin(ph(np.linspace(1500,820,n)+30*np.sin(2*np.pi*14*x)))*np.sin(np.pi*x/.42),.05)
+    elif k=='screech':n,x=X(e[2]);f=np.interp(x/e[2],[0,.2,1],[1150,1320,780])*(1+.03*np.sin(2*np.pi*31*x));A(lp(np.sin(ph(f))+.6*np.sin(ph(f*1.51))+.8*hp(lp(nz(n),3800),900),4200)*np.minimum(1,x/.03)*np.minimum(1,(e[2]-x)/.12),.16)
+    elif k=='shutter':
+        for q in (0,.09):n,x=X(.05);add(hp(nz(n),2500)*np.exp(-x/.009),t0+q,.5,0,True)
+    elif k=='sigh':n,x=X(.8);A(lp(hp(nz(n),500),2200)*np.sin(np.pi*np.minimum(1,x/.8))**1.5,.16)
     elif k=='cork':n,x=X(.3);A(np.sin(ph(260+900*np.exp(-x*38)))*env(n,.0008,.05)+.5*tickp(n),.7);m,y=X(.9);add(hp(nz(m),4000)*np.exp(-y*4),t0+.04,.05,0,True)
 add(trombone([58,57,56,55]),EV.get('trombone',DUR+5),.17,0,True)
 mix=np.stack([L+VO*.95+FX[:,0],R+VO*.95+FX[:,1]],1);mix/=max(1e-9,np.abs(mix).max())/.89
